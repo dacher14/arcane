@@ -30,6 +30,10 @@ New accounts and guest sessions start with 10,000 DEMO CREDITS.
 ## Credits
 
 - Offline Casino, Copyright (c) 2025-2026 Piotrunius, MIT License. See `licenses/Offline-Casino-MIT.txt`.
+- Kenney Board Game Pack (playing cards, chips, and dice), CC0 1.0. Source: https://kenney.nl/assets/boardgame-pack and https://opengameart.org/content/boardgame-pack. License text: `licenses/Kenney-Boardgame-CC0.txt`. Credit is optional; Kenney asks that Kenney.nl be named when convenient.
+- Slot symbols, mines gem and bomb, crash rocket, and coin art are original SVG drawings made for ARCANE.
+- Lobby thumbnails are original compositions of the Kenney sprites and the ARCANE SVG art.
+- Type: Cinzel and Outfit from Google Fonts (SIL Open Font License). Icons: Lucide (ISC). Motion: Framer Motion (MIT).
 - ARCANE accounts, wallet, admin desk, and server settlement are original to this project.
 
 ## Local run

@@ -14,3 +14,21 @@ Slots, War, HiLo, Baccarat, Dragon Tiger, Video Poker, Tic Tac Toe, Sicbo, and
 3 Card Poker. Client-side wallet storage, cheat/admin money tools, and the
 feedback webhook from Offline Casino are not used. ARCANE settles game outcomes
 and DEMO CREDIT balances on the server.
+
+CREDITS
+
+Kenney Board Game Pack
+https://kenney.nl/assets/boardgame-pack
+https://opengameart.org/content/boardgame-pack
+License: Creative Commons Zero, CC0 1.0
+http://creativecommons.org/publicdomain/zero/1.0/
+Used for playing-card faces, card backs, chips, and dice in public/art.
+See licenses/Kenney-Boardgame-CC0.txt.
+
+Original ARCANE artwork
+Slot symbols, gem, bomb, rocket, and coin SVGs, plus lobby thumbnail
+compositions, were drawn for this project.
+
+Google Fonts: Cinzel and Outfit, SIL Open Font License 1.1.
+Lucide icons, ISC License.
+Framer Motion, MIT License.

@@ -92,8 +92,8 @@ export default function CasinoApp() {
   }
 
   return (
-    <div className="min-h-screen bg-black flex">
-      <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-[#07070b] border-r border-violet-500/10 transform transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0 lg:w-20"}`}>
+    <div className="casino-shell min-h-screen flex text-white">
+      <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-[#08080f]/95 border-r border-violet-400/15 transform transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0 lg:w-20"}`}>
         <div className="h-full flex flex-col">
           <div className="p-4 border-b border-white/5">
             <div className="flex items-center gap-3">
@@ -102,7 +102,7 @@ export default function CasinoApp() {
               </div>
               {sidebarOpen && (
                 <div>
-                  <h1 className="font-bold text-white tracking-[0.2em]">ARCANE</h1>
+                  <h1 className="brand-mark font-bold text-white tracking-[0.2em]">ARCANE</h1>
                   <p className="text-xs text-gray-500">Virtual credits only</p>
                 </div>
               )}
@@ -127,36 +127,37 @@ export default function CasinoApp() {
       </aside>
 
       <main className="flex-1 flex flex-col min-h-screen min-w-0">
-        <header className="sticky top-0 z-40 bg-black/80 backdrop-blur-xl border-b border-white/5">
+        <header className="sticky top-0 z-40 bg-[#08080f]/80 backdrop-blur-xl border-b border-violet-400/10">
           <div className="flex items-center justify-between px-4 py-3 gap-3 flex-wrap">
             <div className="flex items-center gap-4">
-              <button onClick={() => setSidebarOpen(!sidebarOpen)} className="lg:hidden w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gray-400">
+              <button onClick={() => setSidebarOpen(!sidebarOpen)} className="lg:hidden icon-btn">
                 {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
               </button>
               <h2 className="font-bold text-xl text-white">{activeGameData?.name}</h2>
             </div>
             <div className="flex items-center gap-2 flex-wrap justify-end">
-              <div className="bg-[#101018] border border-violet-400/20 rounded-xl px-4 py-2">
-                <span className="font-bold text-white">{Math.floor(state.balance).toLocaleString("en-US")}</span>
-                <span className="text-sky-300 text-xs ml-2">CR</span>
+              <div className="wallet-pill">
+                <img src="/art/chips/chipBlueWhite.png" alt="" />
+                <strong className="text-white">{Math.floor(state.balance).toLocaleString("en-US")}</strong>
+                <span className="text-sky-300 text-xs">CR</span>
               </div>
               {state.balance <= 10 && (state.freeCreditsUsed || 0) < 3 && (
-                <button onClick={() => addFreeCredits()} className="bg-violet-600 text-white px-3 py-2 rounded-xl font-semibold">
+                <button onClick={() => addFreeCredits()} className="play-btn px-3 py-2 rounded-xl font-semibold">
                   <Plus size={16} />
                 </button>
               )}
               {activeGame !== "dashboard" && (
-                <button onClick={() => setShowGameInfo(activeGame)} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400" title="Game Info">
+                <button onClick={() => setShowGameInfo(activeGame)} className="icon-btn" title="Game Info">
                   <Info size={20} />
                 </button>
               )}
-              <button onClick={() => setShowDailyBonus(true)} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400" title="Daily Bonus">
+              <button onClick={() => setShowDailyBonus(true)} className="icon-btn" title="Daily Bonus">
                 <Gift size={20} />
               </button>
-              <button onClick={() => setShowAchievements(true)} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400" title="Achievements">
+              <button onClick={() => setShowAchievements(true)} className="icon-btn" title="Achievements">
                 <Trophy size={20} />
               </button>
-              <button onClick={() => setShowSettings(true)} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400" title="Settings">
+              <button onClick={() => setShowSettings(true)} className="icon-btn" title="Settings">
                 <Settings size={20} />
               </button>
               {state.user?.role === "admin" && (
@@ -164,11 +165,11 @@ export default function CasinoApp() {
               )}
               <button
                 onClick={() => updateSettings({ soundEnabled: !state.settings.soundEnabled })}
-                className={`w-10 h-10 rounded-xl flex items-center justify-center ${state.settings.soundEnabled ? "bg-violet-500/20 text-violet-300" : "bg-white/5 text-gray-500"}`}
+                className={`icon-btn ${state.settings.soundEnabled ? "text-violet-300" : "text-gray-500"}`}
               >
                 {state.settings.soundEnabled ? <Volume2 size={20} /> : <VolumeX size={20} />}
               </button>
-              <button onClick={logout} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400" title="Log out">
+              <button onClick={logout} className="icon-btn" title="Log out">
                 <LogOut size={18} />
               </button>
             </div>
@@ -181,7 +182,7 @@ export default function CasinoApp() {
           <ActiveGameComponent onSelectGame={handleGameChange} />
         </div>
         <footer className="px-4 py-4 text-center text-xs text-gray-500">
-          ARCANE is a university demonstration. Game designs, layouts, and flows are ported from Offline Casino by Piotrunius, used under the MIT License.
+          ARCANE is a university demonstration. Game designs from Offline Casino by Piotrunius (MIT). Card, chip, and dice art by Kenney (CC0).
         </footer>
       </main>
 

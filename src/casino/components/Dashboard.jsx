@@ -101,62 +101,66 @@ export default function Dashboard({ onSelectGame }) {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Welcome Banner */}
-      <div className="game-card p-8 bg-gradient-to-r from-cyan-900/50 to-purple-900/50 animate-fade-in-up hover-lift">
-        <h1 className="text-4xl font-black text-white mb-2 animate-slide-in-left">
-          Welcome to <span className="text-violet-300 animate-pulse-slow">ARCANE</span>
+      <div className="lobby-hero animate-fade-in-up">
+        <p className="text-xs tracking-[0.28em] text-sky-300 uppercase mb-2">Virtual credits only</p>
+        <h1 className="text-4xl font-black text-white mb-2">
+          Welcome to <span className="text-violet-300">ARCANE</span>
         </h1>
-        <p className="text-gray-300 text-lg animate-slide-in-left" style={{ animationDelay: '0.1s' }}>
+        <p className="text-slate-300 text-lg max-w-2xl">
           18 casino games with DEMO CREDITS. No real money, just a classroom simulation.
         </p>
-        <div className="flex flex-wrap gap-4 mt-4">
-          <div className="bg-black/30 rounded-xl px-6 py-3 hover-scale transition-smooth stagger-item animate-scale-in">
-            <div className="text-gray-400 text-xs uppercase">Balance</div>
-            <div className="text-3xl font-black text-green-400 animate-bounce-gentle">${state.balance.toLocaleString()}</div>
+        <div className="flex flex-wrap gap-3 mt-5">
+          <div className="wallet-pill">
+            <img src="/art/chips/chipBlueWhite.png" alt="" />
+            <div>
+              <div className="text-slate-400 text-[10px] uppercase tracking-wider">Balance</div>
+              <strong className="text-xl text-white">{Math.floor(state.balance).toLocaleString("en-US")} <span className="text-sky-300 text-xs">CR</span></strong>
+            </div>
           </div>
-          <div className="bg-black/30 rounded-xl px-6 py-3 hover-scale transition-smooth stagger-item animate-scale-in">
-            <div className="text-gray-400 text-xs uppercase">Games Played</div>
-            <div className="text-3xl font-black text-cyan-400">{stats.gamesPlayed}</div>
+          <div className="stat-tile min-w-32">
+            <div className="text-slate-400 text-xs uppercase">Games Played</div>
+            <div className="text-2xl font-black text-sky-300">{stats.gamesPlayed}</div>
           </div>
-          <div className="bg-black/30 rounded-xl px-6 py-3 hover-scale transition-smooth stagger-item animate-scale-in">
-            <div className="text-gray-400 text-xs uppercase">Win Rate</div>
-            <div className="text-3xl font-black text-yellow-400">{winRate}%</div>
+          <div className="stat-tile min-w-32">
+            <div className="text-slate-400 text-xs uppercase">Win Rate</div>
+            <div className="text-2xl font-black text-violet-300">{winRate}%</div>
           </div>
         </div>
       </div>
 
       {/* Stats Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="game-card p-4 text-center card-hover stagger-item animate-fade-in-up">
+        <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">Total Wins</div>
           <div className="text-2xl font-bold text-green-400">{stats.totalWins}</div>
         </div>
-        <div className="game-card p-4 text-center card-hover stagger-item animate-fade-in-up">
+        <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">Total Losses</div>
           <div className="text-2xl font-bold text-red-400">{stats.totalLosses}</div>
         </div>
-        <div className="game-card p-4 text-center card-hover stagger-item animate-fade-in-up">
+        <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">Net Profit</div>
           <div className={`text-2xl font-bold ${stats.totalProfit >= 0 ? 'text-green-400' : 'text-red-400'}`}>
             ${stats.totalProfit.toFixed(2)}
           </div>
         </div>
-        <div className="game-card p-4 text-center card-hover stagger-item animate-fade-in-up">
+        <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">Biggest Win</div>
           <div className="text-2xl font-bold text-yellow-400">${stats.biggestWin.toFixed(2)}</div>
         </div>
-        <div className="game-card p-4 text-center card-hover stagger-item animate-fade-in-up">
+        <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">Biggest Loss</div>
           <div className="text-2xl font-bold text-red-400">${Math.abs(stats.biggestLoss).toFixed(2)}</div>
         </div>
-        <div className="game-card p-4 text-center card-hover stagger-item animate-fade-in-up">
+        <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">Total Wagered</div>
           <div className="text-2xl font-bold text-cyan-400">${stats.totalWagered.toFixed(2)}</div>
         </div>
-        <div className="game-card p-4 text-center card-hover stagger-item animate-fade-in-up">
+        <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">Average Bet</div>
           <div className="text-2xl font-bold text-purple-400">${stats.avgBet.toFixed(2)}</div>
         </div>
-        <div className="game-card p-4 text-center card-hover stagger-item animate-fade-in-up">
+        <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">ROI</div>
           <div className={`text-2xl font-bold ${stats.totalProfit >= 0 ? 'text-green-400' : 'text-red-400'}`}>
             {stats.totalWagered > 0 ? ((stats.totalProfit / stats.totalWagered) * 100).toFixed(1) : 0}%
@@ -167,30 +171,28 @@ export default function Dashboard({ onSelectGame }) {
       {/* Games Grid */}
       <div className="animate-fade-in">
         <h2 className="text-2xl font-bold text-white mb-4 animate-slide-in-left">Choose a Game</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
           {GAMES_INFO.map((game, index) => (
             <button
               key={game.id}
               onClick={() => onSelectGame && onSelectGame(game.id)}
-              className="game-card p-4 text-left hover:border-cyan-500/50 transition-smooth card-hover group stagger-item animate-scale-in"
+              className="lobby-tile stagger-item animate-scale-in"
               style={{ animationDelay: `${index * 30}ms` }}
             >
-              <div className="text-cyan-400 mb-2 group-hover:animate-bounce-gentle transition-transform duration-300">
-                {Icons[game.icon]}
+              <img className="thumb" src={`/art/lobby/${game.id}.jpg`} alt="" />
+              <div className="meta">
+                <strong>{game.name}</strong>
+                <span>{game.description}</span>
+                <div className="edge">House edge {game.edge}</div>
+                {gameStats[game.id] && (
+                  <div className="mt-2 pt-2 border-t border-white/10 text-xs">
+                    <span className="text-slate-500">{gameStats[game.id].played} plays</span>
+                    <span className={`ml-2 ${gameStats[game.id].profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                      {gameStats[game.id].profit >= 0 ? '+' : ''}{gameStats[game.id].profit.toFixed(0)} CR
+                    </span>
+                  </div>
+                )}
               </div>
-              <div className="font-bold text-white group-hover:text-cyan-400 transition-colors">
-                {game.name}
-              </div>
-              <div className="text-sm text-gray-400 mt-1">{game.description}</div>
-              <div className="text-xs text-gray-500 mt-2">House Edge: {game.edge}</div>
-              {gameStats[game.id] && (
-                <div className="mt-2 pt-2 border-t border-gray-700 text-xs animate-fade-in">
-                  <span className="text-gray-500">{gameStats[game.id].played} plays</span>
-                  <span className={`ml-2 ${gameStats[game.id].profit >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-                    {gameStats[game.id].profit >= 0 ? '+' : ''}${gameStats[game.id].profit.toFixed(0)}
-                  </span>
-                </div>
-              )}
             </button>
           ))}
         </div>
@@ -233,7 +235,7 @@ export default function Dashboard({ onSelectGame }) {
 
       {/* About Section */}
       <div className="game-card p-6 bg-gradient-to-br from-gray-900 to-gray-800 animate-fade-in-up hover-lift">
-        <h2 className="text-xl font-bold text-white mb-4">About Offline Casino</h2>
+          <h2 className="text-xl font-bold text-white mb-4">About ARCANE</h2>
         <div className="grid md:grid-cols-2 gap-6 text-gray-300">
           <div className="animate-slide-in-left">
             <h3 className="font-bold text-cyan-400 mb-2">Features</h3>

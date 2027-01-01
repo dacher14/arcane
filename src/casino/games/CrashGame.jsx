@@ -188,7 +188,7 @@ export default function CrashGame() {
 
     // Draw line
     ctx.beginPath();
-    ctx.strokeStyle = crashed ? '#ef4444' : currentMult >= 2 ? '#22c55e' : '#06b6d4';
+    ctx.strokeStyle = crashed ? '#fb7185' : '#38bdf8';
     ctx.lineWidth = 3;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -206,21 +206,28 @@ export default function CrashGame() {
     ctx.lineTo(0, height);
     ctx.closePath();
     const gradient = ctx.createLinearGradient(0, 0, 0, height);
-    gradient.addColorStop(0, crashed ? 'rgba(239, 68, 68, 0.3)' : currentMult >= 2 ? 'rgba(34, 197, 94, 0.3)' : 'rgba(6, 182, 212, 0.3)');
+    gradient.addColorStop(0, crashed ? 'rgba(251, 113, 133, 0.35)' : 'rgba(139, 92, 246, 0.35)');
     gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = gradient;
     ctx.fill();
   }, [graphPoints, crashed, currentMult]);
 
+  const lastPoint = graphPoints[graphPoints.length - 1];
+  const maxMult = Math.max(5, currentMult * 1.2);
+  const maxTime = Math.max(10, lastPoint?.x || 10);
+  const rocketLeft = lastPoint ? (lastPoint.x / maxTime) * 100 : 8;
+  const rocketBottom = lastPoint ? ((lastPoint.y - 1) / (maxMult - 1)) * 100 : 8;
+
   return (
     <div className="h-full flex gap-4">
       {/* Game Area - LEFT */}
-      <div className="flex-1 bg-gradient-to-b from-[#0a0a12] to-[#1a0f0a] rounded-2xl p-6 flex flex-col items-center justify-center relative">
+      <div className="felt flex-1 rounded-2xl p-6 flex flex-col items-center justify-center relative">
         {/* Multiplier Display */}
         {!playing && graphPoints.length === 0 ? (
           <div className="flex flex-col items-center justify-center opacity-40 mb-8">
             <div className="text-7xl font-black text-gray-700 mb-2">??.??x</div>
             <div className="text-gray-600 uppercase text-sm font-bold">Waiting for bet...</div>
+            <img src="/art/icons/rocket.svg" alt="" className="w-16 h-16 mt-4 opacity-80" />
             <div className="text-gray-700 text-xs mt-1">Place bet to start the rocket</div>
           </div>
         ) : (
@@ -234,13 +241,21 @@ export default function CrashGame() {
         )}
 
         {/* Graph */}
-        <div className="w-full max-w-lg h-48 bg-black/40 rounded-xl overflow-hidden border-2 border-gray-800/50 shadow-2xl relative">
+        <div className="crash-stage w-full max-w-lg h-48 bg-black/40 rounded-xl overflow-hidden border border-violet-400/20 shadow-2xl relative">
           <canvas
             ref={canvasRef}
             width={500}
             height={200}
             className="w-full h-full"
           />
+          {(playing || crashed || graphPoints.length > 1) && (
+            <img
+              src="/art/icons/rocket.svg"
+              alt=""
+              className={`crash-rocket ${crashed ? 'crashed' : ''}`}
+              style={{ left: `${rocketLeft}%`, bottom: `${Math.min(88, rocketBottom)}%` }}
+            />
+          )}
         </div>
 
 
@@ -281,7 +296,7 @@ export default function CrashGame() {
 
       {/* Controls - RIGHT */}
       <div className="w-96 flex flex-col gap-3">
-        <div className="bg-gradient-to-b from-[#0a0a12] to-[#0f0f1a] rounded-3xl p-6 flex-1 flex flex-col gap-4 border border-orange-500/20 shadow-lg shadow-orange-500/10">
+        <div className="control-panel rounded-3xl p-6 flex-1 flex flex-col gap-4">
           {/* Auto Cashout */}
           <div>
             <label className="text-xs text-gray-500 uppercase font-bold">
@@ -353,7 +368,7 @@ export default function CrashGame() {
             {playing && betPlaced ? (
               <button
                 onClick={() => doCashout()}
-                className="w-full py-4 rounded-xl bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-400 hover:to-orange-400 text-black font-black text-xl shadow-lg shadow-yellow-500/30 animate-pulse"
+                className="cash-btn w-full py-4 rounded-xl font-black text-xl animate-pulse"
               >
                 CASHOUT ${(bet * currentMult).toFixed(2)}
               </button>
@@ -361,7 +376,7 @@ export default function CrashGame() {
               <button
                 onClick={startRound}
                 disabled={playing || bet <= 0 || bet > state.balance}
-                className="w-full py-5 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-black text-lg disabled:opacity-50 shadow-lg shadow-green-500/30"
+                className="play-btn w-full py-5 rounded-2xl font-black text-lg disabled:opacity-50"
               >
                 START
               </button>

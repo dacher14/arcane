@@ -6,6 +6,21 @@ import audio from '../utils/audioEngine';
 import { playInstant } from '../api';
 
 const SYMBOLS = ['🍒', '🍋', '🍊', '🍇', '⭐', '7️⃣', '💎', '🔔', '🍀'];
+const SYMBOL_ART = {
+  '🍒': '/art/slots/cherry.svg',
+  '🍋': '/art/slots/lemon.svg',
+  '🍊': '/art/slots/orange.svg',
+  '🍇': '/art/slots/grape.svg',
+  '⭐': '/art/slots/star.svg',
+  '7️⃣': '/art/slots/seven.svg',
+  '💎': '/art/slots/diamond.svg',
+  '🔔': '/art/slots/bell.svg',
+  '🍀': '/art/slots/clover.svg',
+};
+
+function SymbolIcon({ symbol, size = 42 }) {
+  return <img src={SYMBOL_ART[symbol] || SYMBOL_ART['🍒']} alt="" width={size} height={size} draggable={false} />;
+}
 
 // Base paytable - gets multiplied by volatility
 const BASE_PAYTABLE = {
@@ -265,29 +280,34 @@ export default function SlotsGame() {
     setGlobalBet(v);
   };
 
-  const symbolSize = reelCount <= 3 ? 'text-6xl' : reelCount === 4 ? 'text-5xl' : 'text-4xl';
-  const cellSize = reelCount <= 3 ? 'w-24 h-24' : reelCount === 4 ? 'w-20 h-20' : 'w-16 h-16';
+  const cell = reelCount <= 3 ? 96 : reelCount === 4 ? 84 : 72;
+  const spinStrip = [...SYMBOLS, ...SYMBOLS, ...SYMBOLS];
 
   return (
     <div className="h-full flex gap-4">
       {/* Game Area - LEFT */}
-      <div className="flex-1 bg-gradient-to-b from-[#0a0a12] to-[#1a0f0a] rounded-2xl p-6 flex flex-col items-center justify-center">
+      <div className="felt flex-1 rounded-2xl p-6 flex flex-col items-center justify-center">
         {/* Slot Machine Frame */}
-        <div className="bg-gradient-to-b from-gray-900 to-black p-6 rounded-3xl border-4 border-yellow-600/50 shadow-2xl shadow-yellow-500/20">
+        <div className="p-5 rounded-3xl border border-violet-400/30 shadow-2xl shadow-violet-500/20" style={{ background: 'linear-gradient(180deg, #1a1230, #0b0b14)' }}>
           {/* Reels */}
           <div className="flex gap-2">
             {reels.map((col, colIdx) => (
-              <div key={colIdx} className="flex flex-col gap-2">
-                {col.map((symbol, rowIdx) => (
-                  <div
-                    key={rowIdx}
-                    className={`${cellSize} bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl flex items-center justify-center border-2 ${
-                      rowIdx === Math.floor(rowCount / 2) ? 'border-yellow-500/50' : 'border-gray-700'
-                    } ${spinning ? 'animate-pulse' : ''}`}
-                  >
-                    <span className={`${symbolSize}`}>{symbol}</span>
-                  </div>
-                ))}
+              <div key={colIdx} className="reel-window" style={{ width: cell, height: cell * rowCount }}>
+                <div className={`reel-strip ${spinning ? 'spinning' : ''}`} style={{ animationDelay: `${colIdx * 60}ms` }}>
+                  {(spinning ? spinStrip : col).map((symbol, rowIdx) => (
+                    <div
+                      key={`${colIdx}-${rowIdx}-${symbol}`}
+                      className="reel-cell"
+                      style={{
+                        width: cell,
+                        height: cell,
+                        outline: !spinning && rowIdx === Math.floor(rowCount / 2) ? '1px solid rgba(56,189,248,0.45)' : 'none',
+                      }}
+                    >
+                      <SymbolIcon symbol={symbol} size={Math.round(cell * 0.72)} />
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
@@ -308,9 +328,9 @@ export default function SlotsGame() {
             {['7️⃣', '💎', '⭐'].map(sym => {
               const paytable = getPaytable(volatility);
               return (
-                <div key={sym} className="text-sm">
-                  <span className="text-2xl">{sym}</span>
-                  <div className="text-gray-400">3x: <span className="text-yellow-400">{paytable[sym][3]}x</span></div>
+                <div key={sym} className="text-sm flex flex-col items-center gap-1">
+                  <SymbolIcon symbol={sym} size={36} />
+                  <div className="text-gray-400">3x: <span className="text-sky-300">{paytable[sym][3]}x</span></div>
                 </div>
               );
             })}
@@ -331,7 +351,7 @@ export default function SlotsGame() {
 
       {/* Controls - RIGHT */}
       <div className="w-96 flex flex-col gap-3">
-        <div className="bg-gradient-to-b from-[#0a0a12] to-[#0f0f1a] rounded-3xl p-6 flex-1 flex flex-col gap-4 border border-yellow-500/20 shadow-lg shadow-yellow-500/10">
+        <div className="control-panel rounded-3xl p-6 flex-1 flex flex-col gap-4">
           {/* Grid Size */}
           <div>
             <label className="text-sm text-gray-400 uppercase font-bold">Reels × Rows</label>
@@ -425,9 +445,7 @@ export default function SlotsGame() {
             onClick={spin}
             disabled={spinning || bet <= 0 || bet > state.balance}
             className={`w-full py-4 rounded-xl text-xl font-black transition-all mt-auto shadow-lg ${
-              spinning
-                ? 'bg-gray-700 text-gray-400'
-                : 'bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-400 hover:to-orange-400 text-black shadow-yellow-500/30'
+              spinning ? 'bg-gray-700 text-gray-400' : 'play-btn'
             }`}
           >
             {spinning ? 'SPINNING...' : 'SPIN'}

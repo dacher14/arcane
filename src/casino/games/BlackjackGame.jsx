@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { useCasino } from '../context/CasinoContext';
 import audio from '../utils/audioEngine';
 import { playRound } from '../api';
+import PlayingCard from '../components/PlayingCard';
 
 const SUITS = ['♠', '♥', '♦', '♣'];
 const VALUES = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -52,24 +53,9 @@ const calcValue = (cards) => {
   return val;
 };
 
-const Card = ({ card, hidden = false }) => {
-  if (hidden || card?.hidden) {
-    return (
-      <div className="w-24 h-36 rounded-2xl bg-gradient-to-br from-blue-800 to-blue-950 flex items-center justify-center shadow-2xl border-2 border-blue-600">
-        <span className="text-blue-400 text-5xl">?</span>
-      </div>
-    );
-  }
-  const isRed = card?.suit === '♥' || card?.suit === '♦';
-  return (
-    <div className={`w-24 h-36 rounded-2xl flex flex-col items-center justify-center shadow-2xl transition-all hover:scale-105 ${
-      isRed ? 'bg-gradient-to-br from-white to-gray-100 text-red-600' : 'bg-gradient-to-br from-white to-gray-100 text-gray-900'
-    }`}>
-      <span className="font-black text-4xl">{card?.value}</span>
-      <span className="text-2xl">{card?.suit}</span>
-    </div>
-  );
-};
+const Card = ({ card, hidden = false, delay = 0 }) => (
+  <PlayingCard card={card} hidden={hidden} delay={delay} size="lg" />
+);
 
 export default function BlackjackGame() {
   const { state, placeBet, addWin, setGlobalBet, syncBalance } = useCasino();
@@ -309,7 +295,7 @@ export default function BlackjackGame() {
   return (
     <div className="h-full flex gap-4">
       {/* Game Area - LEFT */}
-      <div className="flex-1 bg-gradient-to-b from-[#0a0a12] to-[#1a0a0a] rounded-2xl p-6 flex flex-col">
+      <div className="felt flex-1 rounded-2xl p-6 flex flex-col">
         {/* Dealer */}
         <div className="flex-1 flex flex-col items-center justify-center">
           <div className="flex items-center gap-3 mb-4">
@@ -333,7 +319,7 @@ export default function BlackjackGame() {
           ) : (
             <div className="flex gap-4">
               {dealerCards.map((c, i) => (
-                <Card key={i} card={c} hidden={i === 1 && gamePhase === 'playing'} />
+                <Card key={`${c?.suit}-${c?.value}-${i}`} card={c} hidden={i === 1 && gamePhase === 'playing'} delay={i * 90} />
               ))}
             </div>
           )}
@@ -394,7 +380,7 @@ export default function BlackjackGame() {
               {/* Main Hand */}
               <div className={`flex flex-col items-center ${activeHand === 0 && gamePhase.includes('playing') ? 'ring-4 ring-cyan-500/50 rounded-2xl p-3' : ''}`}>
                 <div className="flex gap-3">
-                  {playerCards.map((c, i) => <Card key={i} card={c} />)}
+                  {playerCards.map((c, i) => <Card key={`${c?.suit}-${c?.value}-${i}`} card={c} delay={i * 90} />)}
                 </div>
                 <div className="flex items-center gap-3 mt-3">
                   <span className="text-lg text-gray-400 uppercase font-bold">{splitHand.length > 0 ? 'Hand 1' : 'You'}</span>
@@ -406,7 +392,7 @@ export default function BlackjackGame() {
               {splitHand.length > 0 && (
                 <div className={`flex flex-col items-center ${activeHand === 1 ? 'ring-4 ring-cyan-500/50 rounded-2xl p-3' : ''}`}>
                   <div className="flex gap-3">
-                    {splitHand.map((c, i) => <Card key={i} card={c} />)}
+                    {splitHand.map((c, i) => <Card key={`${c?.suit}-${c?.value}-${i}`} card={c} delay={i * 90} />)}
                   </div>
                   <div className="flex items-center gap-3 mt-3">
                     <span className="text-lg text-gray-400 uppercase font-bold">Hand 2</span>
@@ -421,7 +407,7 @@ export default function BlackjackGame() {
 
       {/* Controls - RIGHT */}
       <div className="w-96 flex flex-col gap-3">
-        <div className="bg-gradient-to-b from-[#0a0a12] to-[#0f0f1a] rounded-3xl p-6 flex-1 flex flex-col gap-4 border border-red-500/20 shadow-lg shadow-red-500/10">
+        <div className="control-panel rounded-3xl p-6 flex-1 flex flex-col gap-4">
           {/* Bet Amount */}
           <div>
             <label className="text-sm text-gray-400 uppercase font-bold">Bet Amount</label>

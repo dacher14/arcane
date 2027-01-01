@@ -137,7 +137,7 @@ export default function MinesGame() {
   return (
     <div className="h-full flex gap-4">
       {/* Game Area - LEFT */}
-      <div className="flex-1 bg-gradient-to-b from-[#0a0a12] to-[#1a0a0f] rounded-2xl p-6 flex flex-col items-center justify-center">
+      <div className="felt flex-1 rounded-2xl p-6 flex flex-col items-center justify-center">
         {/* Grid */}
         {!playing && grid.length === 0 ? (
           <div className="flex flex-col items-center justify-center opacity-40">
@@ -164,17 +164,13 @@ export default function MinesGame() {
                   key={i}
                   onClick={() => revealTile(i)}
                   disabled={!playing || tile.revealed}
-                  className={`${tileSize} rounded-xl ${emojiSize} font-bold transition-all flex items-center justify-center shadow-lg ${
-                    tile.revealed
-                      ? tile.mine
-                        ? 'bg-gradient-to-br from-red-500 to-red-700 text-white scale-95'
-                        : 'bg-gradient-to-br from-green-500 to-emerald-600 text-white scale-95'
-                      : showSafeHint
-                        ? 'bg-gradient-to-br from-green-800 to-green-900 hover:from-green-700 hover:to-green-800 hover:scale-105 border-2 border-green-500/50'
-                        : 'bg-gradient-to-br from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 hover:scale-105'
+                  className={`${tileSize} mine-tile font-bold flex items-center justify-center ${
+                    tile.revealed ? (tile.mine ? 'bomb' : 'gem') : showSafeHint ? 'ring-2 ring-emerald-400/60' : ''
                   }`}
                 >
-                  {tile.revealed ? (tile.mine ? '💣' : '💎') : showSafeHint ? '✓' : ''}
+                  {tile.revealed ? (
+                    <img src={tile.mine ? '/art/icons/bomb.svg' : '/art/icons/gem.svg'} alt={tile.mine ? 'Mine' : 'Gem'} />
+                  ) : showSafeHint ? '✓' : ''}
                 </button>
               );
             })}
@@ -201,7 +197,7 @@ export default function MinesGame() {
 
       {/* Controls - RIGHT */}
       <div className="w-96 flex flex-col gap-3">
-        <div className="bg-gradient-to-b from-[#0a0a12] to-[#0f0f1a] rounded-3xl p-6 flex-1 flex flex-col gap-4 border border-red-500/20 shadow-lg shadow-red-500/10">
+        <div className="control-panel rounded-3xl p-6 flex-1 flex flex-col gap-4">
           {/* Grid Size */}
           <div>
             <label className="text-sm text-gray-400 uppercase font-bold">Grid Size</label>
@@ -321,7 +317,7 @@ export default function MinesGame() {
             <button
               onClick={() => cashout()}
               disabled={revealed === 0}
-              className="w-full py-4 rounded-xl bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-400 hover:to-orange-400 text-black font-black text-xl disabled:opacity-50 mt-auto shadow-lg shadow-yellow-500/30"
+              className="cash-btn w-full py-4 rounded-xl font-black text-xl disabled:opacity-50 mt-auto"
             >
               CASHOUT ${(bet * currentMult).toFixed(2)}
             </button>
@@ -329,7 +325,7 @@ export default function MinesGame() {
             <button
               onClick={startGame}
               disabled={bet <= 0 || bet > state.balance}
-              className="w-full py-5 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-black text-lg disabled:opacity-50 mt-auto shadow-lg shadow-green-500/30"
+              className="play-btn w-full py-5 rounded-2xl font-black text-lg disabled:opacity-50 mt-auto"
             >
               START GAME
             </button>

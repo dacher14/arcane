@@ -123,7 +123,7 @@ export default function DiceGame() {
   return (
     <div className="h-full flex gap-4">
       {/* Game Area - LEFT */}
-      <div className="flex-1 bg-gradient-to-b from-[#0a0a12] to-[#0a1a1a] rounded-2xl p-6 flex flex-col items-center justify-center relative">
+      <div className="felt flex-1 rounded-2xl p-6 flex flex-col items-center justify-center relative">
         {/* Win/Lose indicator - TOP */}
         {result && (
           <div className={`absolute top-4 left-1/2 -translate-x-1/2 text-center py-3 px-8 rounded-2xl z-10 ${
@@ -140,12 +140,25 @@ export default function DiceGame() {
         )}
 
         {/* Big Dice Display */}
-        <div className="relative">
-          <div className={`w-48 h-48 rounded-3xl bg-gradient-to-br from-gray-900 to-black border-4 flex items-center justify-center shadow-2xl ${
-            result ? (result.won ? 'border-green-500 shadow-green-500/50' : 'border-red-500 shadow-red-500/50') : 'border-cyan-500/30'
-          } ${rolling ? 'animate-pulse' : ''}`}>
-            <span className={`text-7xl font-black ${
-              result ? (result.won ? 'text-green-400' : 'text-red-400') : 'text-white'
+        <div className="relative flex flex-col items-center gap-4">
+          <div className="flex items-end gap-4">
+            <img
+              className={`die-face ${rolling ? 'rolling' : ''}`}
+              src={`/art/dice/dieWhite${((displayRoll || 1) % 6) + 1}.png`}
+              alt=""
+            />
+            <img
+              className={`die-face ${rolling ? 'rolling' : ''}`}
+              src={`/art/dice/dieRed${(((displayRoll || 3) + 2) % 6) + 1}.png`}
+              alt=""
+              style={{ animationDelay: '60ms' }}
+            />
+          </div>
+          <div className={`w-48 h-36 rounded-3xl bg-gradient-to-br from-[#161622] to-black border flex items-center justify-center shadow-2xl ${
+            result ? (result.won ? 'border-emerald-400/70 shadow-emerald-500/30' : 'border-rose-400/70 shadow-rose-500/30') : 'border-sky-400/30'
+          }`}>
+            <span className={`text-6xl font-black ${
+              result ? (result.won ? 'text-emerald-300' : 'text-rose-300') : 'text-white'
             }`}>
               {displayRoll ?? '??'}
             </span>
@@ -201,7 +214,7 @@ export default function DiceGame() {
 
       {/* Controls - RIGHT */}
       <div className="w-96 flex flex-col gap-3">
-        <div className="bg-gradient-to-b from-[#0a0a12] to-[#0f0f1a] rounded-3xl p-6 flex-1 flex flex-col gap-4 border border-cyan-500/20 shadow-lg shadow-cyan-500/10">
+        <div className="control-panel rounded-3xl p-6 flex-1 flex flex-col gap-4">
           {/* Mode Selection */}
           <div>
             <label className="text-sm text-gray-400 uppercase font-bold">Bet Type</label>
@@ -322,9 +335,7 @@ export default function DiceGame() {
             onClick={rollDice}
             disabled={rolling || bet <= 0 || bet > state.balance}
             className={`w-full py-4 rounded-xl text-xl font-black transition-all mt-auto shadow-lg ${
-              rolling
-                ? 'bg-gray-700 text-gray-400'
-                : 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-cyan-500/30'
+              rolling ? 'bg-gray-700 text-gray-400' : 'play-btn'
             }`}
           >
             {rolling ? 'ROLLING...' : getModeLabel()}

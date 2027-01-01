@@ -2,8 +2,8 @@
 
 import {
   ArrowUpDown, Bomb, Building2, Cherry, Coins, Dice5, Dices, Eraser, Files, Flame, Gamepad2, Gem,
-  Hash, Home, Info, LayoutGrid, LogOut, Menu, Plus, RectangleVertical, Rocket, Settings, Spade,
-  Target, Trophy, Volume2, VolumeX, X, Gift,
+  Hash, Home, Info, LayoutGrid, LogOut, Plus, RectangleVertical, Rocket, Settings, Spade,
+  Target, Trophy, Volume2, VolumeX, X, Gift, Sparkles, Layers,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -11,7 +11,7 @@ import { useCasino } from "./context/CasinoContext";
 import audio from "./utils/audioEngine";
 import AchievementsModal from "./components/AchievementsModal";
 import DailyBonusModal from "./components/DailyBonusModal";
-import Dashboard from "./components/Dashboard";
+import Dashboard, { LOBBY_CATEGORIES } from "./components/Dashboard";
 import GameInfoModal from "./components/GameInfoModal";
 import BalanceCount from "./components/BalanceCount";
 import WinEffects from "./components/WinEffects";
@@ -39,7 +39,7 @@ import VideoPokerGame from "./games/VideoPokerGame";
 import WarGame from "./games/WarGame";
 
 const GAMES = [
-  { id: "dashboard", name: "Dashboard", icon: Home, component: Dashboard, color: "#38bdf8" },
+  { id: "dashboard", name: "Lobby", icon: Home, component: null, color: "#38bdf8" },
   { id: "plinko", name: "Plinko", icon: Gem, component: PlinkoGame, color: "#f0abfc" },
   { id: "lumen", name: "Lumen Run", icon: Rocket, component: LumenGame, color: "#38bdf8" },
   { id: "boxes", name: "Arcane Boxes", icon: LayoutGrid, component: BoxesGame, color: "#a78bfa" },
@@ -68,13 +68,14 @@ export default function CasinoApp() {
   const casino = useCasino() as any;
   const { state, addFreeCredits, updateSettings, winEffect, clearWinEffect, showLargeBetConfirm, confirmLargeBet, cancelLargeBet } = casino;
   const [activeGame, setActiveGame] = useState("dashboard");
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [lobbyCategory, setLobbyCategory] = useState("all");
   const [showSettings, setShowSettings] = useState(false);
   const [showGameInfo, setShowGameInfo] = useState<string | null>(null);
   const [showAchievements, setShowAchievements] = useState(false);
   const [showDailyBonus, setShowDailyBonus] = useState(false);
 
-  const ActiveGameComponent = GAMES.find((game) => game.id === activeGame)?.component || Dashboard;
+  const ActiveGameComponent = GAMES.find((game) => game.id === activeGame)?.component;
+  const categoryIcons = { all: Home, originals: Sparkles, instant: Rocket, dice: Dices, cards: Layers };
   const activeGameData = GAMES.find((game) => game.id === activeGame);
 
   useEffect(() => {
@@ -92,14 +93,15 @@ export default function CasinoApp() {
     };
   }, []);
 
-  useEffect(() => {
-    setSidebarOpen(window.innerWidth >= 1024);
-  }, []);
+  const openLobby = (category = "all") => {
+    audio.playClick();
+    setLobbyCategory(category);
+    setActiveGame("dashboard");
+  };
 
   const handleGameChange = (gameId: string) => {
     audio.playClick();
     setActiveGame(gameId);
-    if (window.innerWidth < 1024) setSidebarOpen(false);
   };
 
   async function logout() {
@@ -113,47 +115,33 @@ export default function CasinoApp() {
 
   return (
     <div className="casino-shell min-h-screen flex text-white">
-      <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-[#08080f]/95 border-r border-violet-400/15 transform transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0 lg:w-20"}`}>
-        <div className="h-full flex flex-col">
-          <div className="p-4 border-b border-white/5">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-sky-500 flex items-center justify-center">
-                <span className="text-white font-black text-lg">A</span>
-              </div>
-              {sidebarOpen && (
-                <div>
-                  <h1 className="brand-mark font-bold text-white tracking-[0.2em]">ARCANE</h1>
-                  <p className="text-xs text-gray-500">Virtual credits only</p>
-                </div>
-              )}
-            </div>
+      <aside className="stake-sidebar hidden lg:flex">
+        <div className="stake-brand">
+          <div className="stake-mark">A</div>
+          <div>
+            <h1>ARCANE</h1>
+            <p>Virtual credits only</p>
           </div>
-          <nav className="flex-1 overflow-y-auto py-4 px-2">
-            <div className="space-y-1">
-              {GAMES.map((game) => (
-                <button
-                  key={game.id}
-                  onClick={() => handleGameChange(game.id)}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 ${activeGame === game.id ? "bg-gradient-to-r from-violet-500/20 to-transparent border-l-2" : "hover:bg-white/5"}`}
-                  style={{ borderColor: activeGame === game.id ? game.color : "transparent", color: activeGame === game.id ? game.color : "#888" }}
-                >
-                  <game.icon size={20} />
-                  {sidebarOpen && <span className={`font-medium text-sm ${activeGame === game.id ? "text-white" : ""}`}>{game.name}</span>}
-                </button>
-              ))}
-            </div>
-          </nav>
         </div>
+        <nav>
+          {LOBBY_CATEGORIES.map((item) => {
+            const Icon = categoryIcons[item.id as keyof typeof categoryIcons] || Home;
+            const on = activeGame === "dashboard" && lobbyCategory === item.id;
+            return (
+              <button key={item.id} type="button" className={on ? "on" : ""} onClick={() => openLobby(item.id)}>
+                <Icon size={18} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
       </aside>
 
       <main className="flex-1 flex flex-col min-h-screen min-w-0">
         <header className="sticky top-0 z-40 bg-[#08080f]/80 backdrop-blur-xl border-b border-violet-400/10">
           <div className="flex items-center justify-between px-4 py-3 gap-3 flex-wrap">
             <div className="flex items-center gap-4">
-              <button onClick={() => setSidebarOpen(!sidebarOpen)} className="menu-toggle icon-btn">
-                {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
-              <h2 className="font-bold text-xl text-white">{activeGameData?.name}</h2>
+              <h2 className="font-bold text-xl text-white">{activeGame === "dashboard" ? "Lobby" : activeGameData?.name}</h2>
             </div>
             <div className="flex items-center gap-2 flex-wrap justify-end">
               <div className="wallet-pill">
@@ -207,16 +195,31 @@ export default function CasinoApp() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
             >
-              <ActiveGameComponent onSelectGame={handleGameChange} />
+              {activeGame === "dashboard" ? (
+                <Dashboard onSelectGame={handleGameChange} category={lobbyCategory} onCategory={setLobbyCategory} />
+              ) : ActiveGameComponent ? (
+                <ActiveGameComponent {...({ onSelectGame: handleGameChange } as object)} />
+              ) : null}
             </motion.div>
           </AnimatePresence>
         </div>
         <footer className="px-4 py-4 text-center text-xs text-gray-500">
-          ARCANE is a university demonstration. Game designs from Offline Casino by Piotrunius (MIT). Card, chip, and dice art by Kenney (CC0).
+          ARCANE is a university demonstration. Game designs from Offline Casino by Piotrunius (MIT). Card, chip, and dice art by Kenney (CC0). Lobby art is original to ARCANE.
         </footer>
       </main>
 
-      {sidebarOpen && <div className="lg:hidden fixed inset-0 bg-black/60 z-40" onClick={() => setSidebarOpen(false)} />}
+      <nav className="stake-bottom lg:hidden" aria-label="Lobby categories">
+        {LOBBY_CATEGORIES.map((item) => {
+          const Icon = categoryIcons[item.id as keyof typeof categoryIcons] || Home;
+          const on = activeGame === "dashboard" && lobbyCategory === item.id;
+          return (
+            <button key={item.id} type="button" className={on ? "on" : ""} onClick={() => openLobby(item.id)}>
+              <Icon size={18} />
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+      </nav>
       <WinEffects win={winEffect} onComplete={clearWinEffect} enabled={state.settings.winEffectsEnabled} />
       {showAchievements && <AchievementsModal onClose={() => setShowAchievements(false)} />}
       {showDailyBonus && <DailyBonusModal onClose={() => setShowDailyBonus(false)} />}

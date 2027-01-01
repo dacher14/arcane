@@ -1021,6 +1021,85 @@ body {
     box-shadow: 0 16px 32px rgba(167, 139, 250, 0.16), 0 10px 24px rgba(0,0,0,0.35);
 }
 .lobby-tile:active { transform: translateY(1px) scale(0.985); }
+.stake-sidebar {
+    width: 220px;
+    flex-direction: column;
+    background: #0b0d16;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    min-height: 100vh;
+}
+.stake-brand { display: flex; align-items: center; gap: 12px; padding: 18px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.stake-mark { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; background: linear-gradient(180deg, #8b5cf6, #2563eb); }
+.stake-brand h1 { font-size: 15px; letter-spacing: 0.18em; font-weight: 800; }
+.stake-brand p { font-size: 11px; color: #64748b; }
+.stake-sidebar nav { display: flex; flex-direction: column; gap: 4px; padding: 12px 10px; }
+.stake-sidebar button, .stake-bottom button, .stake-tabs button, .stake-rail-nav button, .stake-promo-nav button, .stake-promo-dots button, .stake-tile, .stake-promo-copy button {
+    border: 0; cursor: pointer; font: inherit;
+}
+.stake-sidebar button, .stake-bottom button {
+    display: flex; align-items: center; gap: 10px;
+    color: #94a3b8; border-radius: 12px; padding: 10px 12px; text-align: left; background: transparent;
+}
+.stake-sidebar button.on, .stake-bottom button.on { color: white; background: rgba(139, 92, 246, 0.18); }
+.stake-lobby { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.stake-promo { position: relative; overflow: hidden; border-radius: 18px; min-height: 220px; background: #12141f; }
+.stake-promo img { width: 100%; height: 240px; object-fit: cover; display: block; }
+.stake-promo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,6,15,0.78), rgba(7,6,15,0.18) 58%, transparent); pointer-events: none; }
+.stake-promo-copy, .stake-promo-nav, .stake-promo-dots { z-index: 1; }
+.stake-promo-copy { position: absolute; left: 22px; bottom: 22px; max-width: 420px; }
+.stake-promo-copy p { color: #c4b5fd; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
+.stake-promo-copy h1 { color: white; font-size: 28px; font-weight: 800; line-height: 1.15; margin: 6px 0 12px; }
+.stake-promo-copy button { border-radius: 999px; padding: 8px 14px; font-weight: 800; background: white; color: #111827; }
+.stake-promo-nav { position: absolute; right: 14px; top: 14px; display: flex; gap: 8px; }
+.stake-promo-nav button, .stake-rail-nav button { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; background: rgba(8,10,18,0.72); color: white; }
+.stake-promo-dots { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 6px; }
+.stake-promo-dots button { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.35); }
+.stake-promo-dots button.on { background: white; width: 18px; }
+.stake-search { display: flex; align-items: center; gap: 10px; background: #12141f; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 12px 14px; color: #94a3b8; }
+.stake-search input { flex: 1; background: transparent; color: white; outline: none; }
+.stake-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.stake-tabs button { flex: 0 0 auto; border-radius: 999px; padding: 8px 14px; background: #161925; color: #cbd5e1; font-weight: 700; font-size: 13px; }
+.stake-tabs button.on { background: white; color: #111827; }
+.stake-rail-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.stake-rail-head h2 { font-size: 18px; font-weight: 800; }
+.stake-rail-nav { display: flex; gap: 8px; }
+.stake-rail-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.stake-rail-track .stake-tile { flex: 0 0 148px; scroll-snap-align: start; }
+.stake-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stake-tile { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.stake-art { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 12px; background: #161925; }
+.stake-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.2s ease; }
+.stake-tile:hover .stake-art img { transform: scale(1.04); }
+.stake-tile:active .stake-art { transform: scale(0.985); }
+.stake-shade { position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(180deg, transparent, rgba(6,8,16,0.82)); }
+.stake-copy { position: absolute; left: 10px; right: 10px; bottom: 10px; }
+.stake-copy strong { display: block; color: white; font-size: 15px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; }
+.stake-copy em { display: block; margin-top: 3px; color: rgba(255,255,255,0.72); font-size: 10px; font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; }
+.stake-live { display: flex; align-items: center; gap: 6px; color: #94a3b8; font-size: 11px; }
+.stake-live i { width: 7px; height: 7px; border-radius: 999px; background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,0.7); }
+.stake-empty, .stake-note { color: #64748b; font-size: 12px; }
+.stake-bottom {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    background: rgba(8, 10, 18, 0.96); border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+.stake-bottom button { flex-direction: column; justify-content: center; gap: 3px; font-size: 10px; padding: 6px 2px; }
+@media (min-width: 768px) {
+    .stake-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .stake-rail-track .stake-tile { flex-basis: 168px; }
+    .stake-promo img { height: 280px; }
+}
+@media (min-width: 1100px) {
+    .stake-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
+    .casino-shell main { padding-bottom: 72px; }
+    .stake-promo-copy h1 { font-size: 22px; }
+}
+@media (min-width: 1024px) {
+    .stake-bottom { display: none; }
+}
 .lobby-tile img.thumb {
     width: 100%;
     height: 118px;

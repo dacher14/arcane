@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { useCasino } from '../context/CasinoContext';
 import audio from '../utils/audioEngine';
 import { playRound } from '../api';
+import PlayingCard from '../components/PlayingCard';
 
 const SUITS = ['♠', '♥', '♦', '♣'];
 const SUIT_COLORS = { '♠': 'text-gray-200', '♥': 'text-red-500', '♦': 'text-red-500', '♣': 'text-gray-200' };
@@ -178,28 +179,13 @@ export default function WarGame() {
   const CardDisplay = ({ card, label, faceDown = false }) => (
     <div className="flex flex-col items-center">
       <span className="text-gray-400 text-sm mb-3 font-semibold">{label}</span>
-      <div className={`w-24 h-36 rounded-xl flex items-center justify-center text-5xl font-black shadow-2xl transition-all duration-300 ${
-        faceDown
-          ? 'bg-gradient-to-br from-blue-800 to-blue-950 border-2 border-blue-600'
-          : card
-          ? 'bg-gradient-to-br from-white to-gray-200 border-2 border-gray-600 shadow-lg'
-          : 'bg-gradient-to-br from-gray-600 to-gray-800 border-2 border-gray-500'
-      }`}>
-        {faceDown ? (
-          <span className="text-blue-400 text-3xl">?</span>
-        ) : card ? (
-          <div className="flex flex-col items-center">
-            <span className="text-black drop-shadow-md">
-              {card.suit}
-            </span>
-            <span className="text-black leading-none drop-shadow-md">
-              {card.rank}
-            </span>
-          </div>
-        ) : (
+      {faceDown || card ? (
+        <PlayingCard card={card} hidden={faceDown} size="lg" />
+      ) : (
+        <div className="w-24 h-36 rounded-xl flex items-center justify-center bg-white/5 border border-white/10">
           <span className="text-gray-600 text-4xl font-black">-</span>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 

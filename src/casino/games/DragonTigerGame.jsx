@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { useCasino } from '../context/CasinoContext';
 import audio from '../utils/audioEngine';
 import { playInstant } from '../api';
+import PlayingCard from '../components/PlayingCard';
 
 const SUITS = ['♠', '♥', '♦', '♣'];
 const VALUES = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -34,16 +35,10 @@ const Card = ({ card, label, color }) => {
       </div>
     );
   }
-  const isRed = card.suit === '♥' || card.suit === '♦';
   return (
     <div className="flex flex-col items-center gap-2">
       <span className={`text-sm font-bold uppercase ${color}`}>{label}</span>
-      <div className={`w-28 h-40 rounded-2xl flex flex-col items-center justify-center shadow-2xl transition-all duration-300 ${
-        isRed ? 'bg-white text-red-600' : 'bg-white text-gray-900'
-      }`}>
-        <span className="font-black text-5xl">{card.value}</span>
-        <span className="text-3xl mt-1">{card.suit}</span>
-      </div>
+      <PlayingCard card={card} size="lg" />
     </div>
   );
 };

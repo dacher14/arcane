@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { useCasino } from '../context/CasinoContext';
 import audio from '../utils/audioEngine';
 import { playInstant } from '../api';
+import PlayingCard from '../components/PlayingCard';
 
 const SUITS = ['♠', '♥', '♦', '♣'];
 const VALUES = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -36,15 +37,7 @@ const handValue = (cards) => {
 
 const Card = ({ card }) => {
   if (!card) return null;
-  const isRed = card.suit === '♥' || card.suit === '♦';
-  return (
-    <div className={`w-20 h-28 rounded-xl flex flex-col items-center justify-center shadow-2xl transition-all hover:scale-105 ${
-      isRed ? 'bg-gradient-to-br from-white to-gray-100 text-red-600' : 'bg-gradient-to-br from-white to-gray-100 text-gray-900'
-    }`}>
-      <span className="font-black text-3xl">{card.value}</span>
-      <span className="text-xl">{card.suit}</span>
-    </div>
-  );
+  return <PlayingCard card={card} />;
 };
 
 export default function BaccaratGame() {

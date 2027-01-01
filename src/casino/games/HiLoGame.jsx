@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useCasino } from '../context/CasinoContext';
 import audio from '../utils/audioEngine';
 import { playRound } from '../api';
+import PlayingCard from '../components/PlayingCard';
 
 const SUITS = ['♠', '♥', '♦', '♣'];
 const VALUES = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -50,29 +51,9 @@ const BET_TYPES = {
   ace: { label: 'ACE', calc: (_, next) => next.numValue === 1, mult: 13, color: 'pink' }
 };
 
-const Card = ({ card, size = 'large', flipped = false }) => {
-  const isRed = card?.suit === '♥' || card?.suit === '♦';
-  const sizeClasses = size === 'large' ? 'w-28 h-40' : size === 'medium' ? 'w-16 h-24' : 'w-12 h-16';
-  const textSize = size === 'large' ? 'text-5xl' : size === 'medium' ? 'text-2xl' : 'text-lg';
-  const suitSize = size === 'large' ? 'text-3xl' : size === 'medium' ? 'text-xl' : 'text-sm';
-
-  if (!card || flipped) {
-    return (
-      <div className={`${sizeClasses} rounded-xl bg-gradient-to-br from-blue-900 to-blue-950 flex items-center justify-center shadow-xl border-2 border-blue-700`}>
-        <span className="text-blue-400 text-4xl">?</span>
-      </div>
-    );
-  }
-
-  return (
-    <div className={`${sizeClasses} rounded-xl flex flex-col items-center justify-center shadow-xl transition-all hover:scale-105 ${
-      isRed ? 'bg-gradient-to-br from-white to-gray-100 text-red-600' : 'bg-gradient-to-br from-white to-gray-100 text-gray-900'
-    }`}>
-      <span className={`font-black ${textSize}`}>{card.value}</span>
-      <span className={suitSize}>{card.suit}</span>
-    </div>
-  );
-};
+const Card = ({ card, size = 'large', flipped = false }) => (
+  <PlayingCard card={card} hidden={!card || flipped} size={size === 'large' ? 'lg' : size === 'medium' ? '' : 'sm'} />
+);
 
 export default function HiLoGame() {
   const { state, placeBet, addWin, setGlobalBet, syncBalance } = useCasino();
@@ -420,11 +401,8 @@ export default function HiLoGame() {
         {history.length > 0 && (
           <div className="absolute bottom-4 right-4 flex gap-2">
             {history.slice(0, 5).map((h, i) => (
-              <div key={i} className={`w-10 h-14 rounded-lg flex flex-col items-center justify-center text-xs font-bold ${
-                isRed(h.card.suit) ? 'bg-white text-red-600' : 'bg-white text-gray-900'
-              } ${h.won ? 'ring-2 ring-green-500' : 'ring-2 ring-red-500'}`}>
-                <span className="font-black">{h.card.value}</span>
-                <span className="text-[10px]">{h.card.suit}</span>
+              <div key={i} className={h.won ? 'ring-2 ring-emerald-400 rounded-md' : 'ring-2 ring-rose-400 rounded-md'}>
+                <PlayingCard card={h.card} size="sm" />
               </div>
             ))}
           </div>

@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { useCasino } from '../context/CasinoContext';
 import audio from '../utils/audioEngine';
 import { playRound } from '../api';
+import PlayingCard from '../components/PlayingCard';
 
 const SUITS = ['♠', '♥', '♦', '♣'];
 const VALUES = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
@@ -78,24 +79,7 @@ const HAND_EXPLANATIONS = {
   'fold': 'You fold. The ante bet is lost'
 };
 
-const Card = ({ card, hidden }) => {
-  if (hidden) {
-    return (
-      <div className="w-20 h-28 rounded-xl bg-gradient-to-br from-purple-900 to-purple-950 flex items-center justify-center shadow-xl border-2 border-purple-700">
-        <span className="text-4xl text-purple-400">?</span>
-      </div>
-    );
-  }
-  const isRed = card?.suit === '♥' || card?.suit === '♦';
-  return (
-    <div className={`w-20 h-28 rounded-xl flex flex-col items-center justify-center shadow-xl ${
-      isRed ? 'bg-white text-red-600' : 'bg-white text-gray-900'
-    }`}>
-      <span className="font-black text-3xl">{card?.value}</span>
-      <span className="text-xl">{card?.suit}</span>
-    </div>
-  );
-};
+const Card = ({ card, hidden }) => <PlayingCard card={card} hidden={hidden} />;
 
 export default function ThreeCardPokerGame() {
   const { state, placeBet, addWin, setGlobalBet, syncBalance } = useCasino();

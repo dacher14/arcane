@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { useCasino } from '../context/CasinoContext';
 import audio from '../utils/audioEngine';
 import { playRound } from '../api';
+import PlayingCard from '../components/PlayingCard';
 
 const SUITS = ['♠', '♥', '♦', '♣'];
 const VALUES = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
@@ -74,20 +75,14 @@ const evaluateHand = (cards) => {
 };
 
 const Card = ({ card, held, onToggle, canHold }) => {
-  const isRed = card?.suit === '♥' || card?.suit === '♦';
   return (
     <button
       onClick={canHold ? onToggle : undefined}
-      className={`relative transition-all ${canHold ? 'cursor-pointer hover:scale-105' : ''}`}
+      className={`relative transition-all ${canHold ? 'cursor-pointer hover:scale-105' : ''} ${held ? '-translate-y-2' : ''}`}
     >
-      <div className={`w-20 h-28 rounded-xl flex flex-col items-center justify-center shadow-xl transition-all ${
-        isRed ? 'bg-white text-red-600' : 'bg-white text-gray-900'
-      } ${held ? 'ring-4 ring-yellow-400 -translate-y-2' : ''}`}>
-        <span className="font-black text-3xl">{card?.value}</span>
-        <span className="text-xl">{card?.suit}</span>
-      </div>
+      <PlayingCard card={card} className={held ? 'ring-2 ring-sky-300 rounded-md' : ''} />
       {held && (
-        <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-yellow-400 text-black text-xs font-black px-2 py-0.5 rounded">
+        <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-sky-300 text-black text-xs font-black px-2 py-0.5 rounded">
           HELD
         </div>
       )}

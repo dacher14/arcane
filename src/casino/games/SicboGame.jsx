@@ -171,15 +171,11 @@ export default function SicboGame() {
   };
 
   const Die = ({ value }) => (
-    <div className={`w-20 h-20 bg-white rounded-xl shadow-xl relative ${rolling ? 'animate-bounce' : ''}`}>
-      {DICE_DOTS[value]?.map((pos, i) => (
-        <div
-          key={i}
-          className="absolute w-3 h-3 bg-gray-900 rounded-full"
-          style={{ left: `${pos[0]}%`, top: `${pos[1]}%`, transform: 'translate(-50%, -50%)' }}
-        />
-      ))}
-    </div>
+    <img
+      className={`die-face w-20 h-20 ${rolling ? 'rolling' : ''}`}
+      src={`/art/dice/dieWhite${value || 1}.png`}
+      alt={`Die showing ${value}`}
+    />
   );
 
   const total = dice.reduce((a, b) => a + b, 0);
@@ -187,7 +183,7 @@ export default function SicboGame() {
   return (
     <div className="h-full flex gap-4">
       {/* Game Area - LEFT */}
-      <div className="flex-1 bg-gradient-to-b from-[#0a0a12] to-[#1a0f0a] rounded-2xl p-6 flex flex-col">
+      <div className="felt flex-1 rounded-2xl p-6 flex flex-col">
         {/* Title */}
         <div className="text-center mb-4">
           <h2 className="text-3xl font-black bg-gradient-to-r from-red-500 to-yellow-500 bg-clip-text text-transparent">
@@ -234,7 +230,7 @@ export default function SicboGame() {
 
       {/* Controls - RIGHT */}
       <div className="w-96 flex flex-col gap-4">
-        <div className="bg-gradient-to-b from-[#0a0a12] to-[#0f0f1a] rounded-3xl p-6 flex-1 border border-orange-500/20 shadow-lg shadow-orange-500/10 flex flex-col gap-3 overflow-hidden">
+        <div className="control-panel rounded-3xl p-6 flex-1 flex flex-col gap-3 overflow-hidden">
           {/* Category Tabs */}
           <div className="flex gap-1">
             {Object.entries(BET_CATEGORIES).map(([key, cat]) => (
@@ -321,7 +317,7 @@ export default function SicboGame() {
           <button
             onClick={roll}
             disabled={rolling || bet <= 0 || bet > state.balance}
-            className="w-full py-5 rounded-2xl bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-400 hover:to-orange-400 text-white font-black text-lg disabled:opacity-50 mt-auto shadow-lg shadow-red-500/30"
+            className="play-btn w-full py-5 rounded-2xl font-black text-lg disabled:opacity-50 mt-auto"
           >
             {rolling ? 'ROLLING...' : 'ROLL DICE'}
           </button>

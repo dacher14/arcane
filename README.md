@@ -34,6 +34,7 @@ New accounts and guest sessions start with 10,000 DEMO CREDITS.
 - Slot symbols, mines gem and bomb, crash rocket, and coin art are original SVG drawings made for ARCANE.
 - Lobby thumbnails are original compositions of the Kenney sprites and the ARCANE SVG art.
 - Type: Cinzel and Outfit from Google Fonts (SIL Open Font License). Icons: Lucide (ISC). Motion: Framer Motion (MIT).
+- Sound effects are original Web Audio tones and noise generated in the browser. There is no lobby soundtrack.
 - ARCANE accounts, wallet, admin desk, and server settlement are original to this project.
 
 ## Local run

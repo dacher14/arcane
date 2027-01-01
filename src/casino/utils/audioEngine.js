@@ -47,6 +47,30 @@ class AudioEngine {
         this.enabled = enabled;
     }
 
+    unlock() {
+        this.init();
+        if (this.context && this.context.state === 'suspended') {
+            this.context.resume().catch(() => undefined);
+        }
+    }
+
+    playNoise(duration, volume = 0.2) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.context || !this.masterGain) return;
+        const length = Math.max(1, Math.floor(this.context.sampleRate * duration));
+        const buffer = this.context.createBuffer(1, length, this.context.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+        const source = this.context.createBufferSource();
+        const gain = this.context.createGain();
+        source.buffer = buffer;
+        source.connect(gain);
+        gain.connect(this.masterGain);
+        gain.gain.value = Math.min(volume, 0.25);
+        source.start();
+    }
+
     // Generate oscillator-based sounds with soft envelope
     playTone(frequency, duration, type = 'sine', volume = 1) {
         if (!this.enabled) return;
@@ -81,31 +105,34 @@ class AudioEngine {
 
     // Sound effects with reduced volumes
     playClick() {
-        this.playTone(800, 0.04, 'sine', 0.2);
+        this.unlock();
+        this.playTone(920, 0.035, 'triangle', 0.18);
     }
 
     playBet() {
-        this.playTone(400, 0.08, 'sine', 0.25);
-        setTimeout(() => this.playTone(500, 0.08, 'sine', 0.2), 50);
+        this.unlock();
+        this.playTone(320, 0.07, 'sine', 0.22);
+        setTimeout(() => this.playTone(480, 0.08, 'triangle', 0.18), 45);
     }
 
     playWin() {
-        const notes = [523, 659, 784, 1047];
-        notes.forEach((freq, i) => {
-            setTimeout(() => this.playTone(freq, 0.15, 'sine', 0.3), i * 100);
+        this.unlock();
+        [523, 659, 784].forEach((freq, i) => {
+            setTimeout(() => this.playTone(freq, 0.12, 'sine', 0.26), i * 70);
         });
     }
 
     playBigWin() {
-        const notes = [523, 659, 784, 880, 1047, 1175, 1319, 1568];
-        notes.forEach((freq, i) => {
-            setTimeout(() => this.playTone(freq, 0.2, 'sine', 0.35), i * 80);
+        this.unlock();
+        [523, 659, 784, 988, 1175, 1319].forEach((freq, i) => {
+            setTimeout(() => this.playTone(freq, 0.16, 'triangle', 0.3), i * 70);
         });
     }
 
     playLose() {
-        this.playTone(200, 0.25, 'sine', 0.2);
-        setTimeout(() => this.playTone(150, 0.3, 'sine', 0.15), 150);
+        this.unlock();
+        this.playTone(196, 0.18, 'sine', 0.2);
+        setTimeout(() => this.playTone(147, 0.22, 'sine', 0.16), 120);
     }
 
     playTick() {
@@ -117,10 +144,12 @@ class AudioEngine {
     }
 
     playCrash() {
+        this.unlock();
+        this.playNoise(0.28, 0.22);
         for (let i = 0; i < 4; i++) {
             setTimeout(() => {
-                this.playTone(100 + Math.random() * 30, 0.15, 'sine', 0.2 - i * 0.04);
-            }, i * 50);
+                this.playTone(110 + Math.random() * 30, 0.14, 'sawtooth', 0.16 - i * 0.03);
+            }, i * 45);
         }
     }
 
@@ -170,8 +199,9 @@ class AudioEngine {
     }
 
     playReveal() {
-        this.playTone(800, 0.08, 'sine', 0.2);
-        setTimeout(() => this.playTone(1200, 0.08, 'sine', 0.18), 50);
+        this.unlock();
+        this.playTone(740, 0.07, 'triangle', 0.2);
+        setTimeout(() => this.playTone(1180, 0.08, 'sine', 0.16), 45);
     }
 
     playExplosion() {
@@ -192,9 +222,9 @@ class AudioEngine {
     }
 
     playCashout() {
-        const notes = [400, 500, 600, 800, 1000];
-        notes.forEach((freq, i) => {
-            setTimeout(() => this.playTone(freq, 0.1, 'sine', 0.25), i * 60);
+        this.unlock();
+        [392, 523, 659, 784].forEach((freq, i) => {
+            setTimeout(() => this.playTone(freq, 0.09, 'sine', 0.24), i * 55);
         });
     }
 

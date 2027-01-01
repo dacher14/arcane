@@ -88,7 +88,7 @@ export default function CrashGame() {
       setCurrentMult(started.crashPoint || 1);
       setResult({ crashed: true, mult: started.crashPoint || 1, won: false, profit: -bet });
       addWin(0, bet, 'crash', 0);
-      audio.playLose();
+      audio.playCrash();
       return;
     }
 
@@ -105,7 +105,7 @@ export default function CrashGame() {
       setResult({ crashed: true, mult: point, won: false, profit: -betRef.current });
       setHistory(h => [{ mult: point, won: false }, ...h.slice(0, 3)]);
       addWin(0, betRef.current, 'crash', 0);
-      audio.playLose();
+      audio.playCrash();
     };
 
     const animate = () => {
@@ -151,14 +151,14 @@ export default function CrashGame() {
         setCurrentMult(settled.crashPoint || mult);
         setResult({ crashed: true, mult: settled.crashPoint || mult, won: false, profit: -bet });
         addWin(0, bet, 'crash', 0);
-        audio.playLose();
+        audio.playCrash();
         return;
       }
       setCurrentMult(settled.multiplier || mult);
       setResult({ crashed: false, mult: settled.multiplier || mult, won: true, profit: settled.payout - bet });
       setHistory(h => [{ mult: settled.multiplier || mult, won: true }, ...h.slice(0, 3)]);
       addWin(settled.payout, bet, 'crash', settled.multiplier || mult);
-      audio.playWin();
+      audio.playCashout();
     } catch {
       betPlacedRef.current = true;
     }

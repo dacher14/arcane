@@ -60,7 +60,7 @@ export default function LumenGame() {
         setSteps(settled.steps);
         setMult(settled.multiplier);
         setNextMult(settled.nextMultiplier);
-        audio.playClick();
+        audio.playReveal();
       }
     } catch {
       /* keep the run open */
@@ -77,7 +77,7 @@ export default function LumenGame() {
       setPlaying(false);
       setResult({ won: true, mult: settled.multiplier, payout: settled.payout });
       addWin(settled.payout, Math.floor(bet), 'lumen', settled.multiplier);
-      audio.playWin();
+      audio.playCashout();
     } catch {
       /* keep the run open */
     }

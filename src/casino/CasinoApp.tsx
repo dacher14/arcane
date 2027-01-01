@@ -81,6 +81,16 @@ export default function CasinoApp() {
   }, [state.settings.soundEnabled, state.settings.soundVolume]);
 
   useEffect(() => {
+    const unlock = () => audio.unlock();
+    window.addEventListener("pointerdown", unlock, { once: true });
+    window.addEventListener("keydown", unlock, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, []);
+
+  useEffect(() => {
     setSidebarOpen(window.innerWidth >= 1024);
   }, []);
 
@@ -223,6 +233,18 @@ export default function CasinoApp() {
             <label className="flex items-center justify-between text-gray-300 mb-4">
               Sound effects
               <input type="checkbox" checked={state.settings.soundEnabled} onChange={(e) => updateSettings({ soundEnabled: e.target.checked })} />
+            </label>
+            <label className="block text-gray-300 mb-4">
+              <span className="flex items-center justify-between mb-2">Volume <span>{Math.round((state.settings.soundVolume ?? 0.5) * 100)}</span></span>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={state.settings.soundVolume ?? 0.5}
+                onChange={(e) => updateSettings({ soundVolume: Number(e.target.value), soundEnabled: Number(e.target.value) > 0 })}
+                className="w-full accent-violet-400"
+              />
             </label>
             <label className="flex items-center justify-between text-gray-300 mb-4">
               Fast mode

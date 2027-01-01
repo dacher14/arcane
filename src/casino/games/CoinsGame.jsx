@@ -36,7 +36,7 @@ export default function CoinsGame() {
     settled.faces.forEach((_, i) => {
       setTimeout(() => {
         setShown(i + 1);
-        audio.playClick();
+        audio.playReveal();
         if (i === settled.faces.length - 1) {
           setResult(settled);
           addWin(settled.payout, Math.floor(bet), 'coins', settled.multiplier);

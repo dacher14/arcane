@@ -103,7 +103,7 @@ export default function MinesGame() {
     } else {
       setRevealed(settled.revealed.length);
       setCurrentMult(settled.multiplier);
-      audio.playClick();
+      audio.playReveal();
     }
   }, [playing, grid, bet, addWin, syncBalance]);
 
@@ -117,7 +117,7 @@ export default function MinesGame() {
       setResult({ won: true, mult: settled.multiplier, profit: settled.payout - bet });
       setHistory(h => [{ mult: settled.multiplier, won: true }, ...h.slice(0, 4)]);
       addWin(settled.payout, bet, 'mines', settled.multiplier);
-      audio.playWin();
+      audio.playCashout();
     } catch {
       /* keep the round open */
     }

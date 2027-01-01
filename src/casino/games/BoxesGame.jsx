@@ -24,6 +24,7 @@ export default function BoxesGame() {
       const settled = await playInstant('boxes', Math.floor(bet), { count, pick: index });
       syncBalance(settled.balance);
       setTimeout(() => {
+        audio.playReveal();
         setReveal(settled);
         addWin(settled.payout, Math.floor(bet), 'boxes', settled.multiplier);
         if (settled.won) audio.playWin();

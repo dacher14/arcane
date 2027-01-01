@@ -171,6 +171,7 @@ export function AppShell({
       </main>
       <footer className="shell py-8 text-center text-xs text-[var(--muted)]">
         ARCANE is a university demonstration. Outcomes use server-side cryptographic randomness and are not a certified RNG.
+        Game table layouts are adapted from Offline Casino by Piotrunius, used under the MIT License.
       </footer>
     </div>
   );

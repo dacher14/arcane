@@ -1,0 +1,13 @@
+ARCANE
+Copyright (c) 2027 ARCANE university demonstration
+
+This product includes adapted game-table layouts from:
+
+Offline Casino
+https://github.com/Piotrunius/Offline-Casino
+Copyright (c) 2025-2026 Piotrunius
+Licensed under the MIT License. See licenses/Offline-Casino-MIT.txt.
+
+The adapted screens are Crash, Mines, and Dice. Client-side outcome generation,
+local wallet storage, and admin cheat controls from Offline Casino are not used.
+ARCANE settles those games on the server.

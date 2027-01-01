@@ -98,6 +98,10 @@ export default function LandingPage() {
           ))}
         </section>
       </main>
+      <footer className="shell py-8 text-center text-xs text-[var(--muted)]">
+        ARCANE is a university demonstration with virtual credits only. Crash, Mines, and Dice table layouts are adapted
+        from Offline Casino by Piotrunius, used under the MIT License.
+      </footer>
     </div>
   );
 }

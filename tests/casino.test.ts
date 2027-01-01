@@ -76,6 +76,58 @@ describe("casino settlement", () => {
     expect(played.balance).toBeGreaterThanOrEqual(0);
   });
 
+  it("settles plinko, boxes, and coins on the server", async () => {
+    const userId = await createPlayer();
+    const plinko = await casinoPlay(userId, {
+      game: "plinko",
+      action: "play",
+      bet: 10,
+      params: { rows: 8, risk: "low" },
+      idempotencyKey: "plinko-1",
+    }) as unknown as { path: number[]; slot: number; balance: number; multiplier: number };
+    expect(plinko.path).toHaveLength(8);
+    expect(plinko.slot).toBe(plinko.path.reduce((sum, bit) => sum + bit, 0));
+    expect(plinko.balance).toBeGreaterThanOrEqual(0);
+
+    const boxes = await casinoPlay(userId, {
+      game: "boxes",
+      action: "play",
+      bet: 10,
+      params: { count: 3, pick: 1 },
+      idempotencyKey: "boxes-1",
+    }) as unknown as { prize: number; pick: number; payout: number };
+    expect(boxes.pick).toBe(1);
+    expect(boxes.prize).toBeGreaterThanOrEqual(0);
+    expect(boxes.prize).toBeLessThan(3);
+
+    const coins = await casinoPlay(userId, {
+      game: "coins",
+      action: "play",
+      bet: 10,
+      params: {},
+      idempotencyKey: "coins-1",
+    }) as unknown as { faces: number[]; violet: number };
+    expect(coins.faces).toHaveLength(5);
+    expect(coins.violet).toBe(coins.faces.reduce((sum, face) => sum + face, 0));
+  });
+
+  it("keeps a lumen run open until a lane is crossed", async () => {
+    const userId = await createPlayer();
+    const started = await casinoPlay(userId, {
+      game: "lumen",
+      action: "start",
+      bet: 20,
+      params: { difficulty: "easy" },
+      idempotencyKey: "lumen-start-1",
+    }) as unknown as { status: string; steps: number; balance: number };
+    expect(started.status).toBe("active");
+    expect(started.steps).toBe(0);
+    expect(started.balance).toBe(STARTING_BALANCE - 20);
+    await expect(
+      casinoPlay(userId, { game: "lumen", action: "cashout", idempotencyKey: "lumen-early" }),
+    ).rejects.toThrow(/Cross a lane/);
+  });
+
   it("hides the crash point while a round is running", async () => {
     const userId = await createPlayer();
     const started = await casinoPlay(userId, {

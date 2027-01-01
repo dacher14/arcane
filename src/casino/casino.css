@@ -1120,3 +1120,37 @@ body {
 @media (min-width: 1024px) {
     .icon-btn.menu-toggle { display: none; }
 }
+.orig-layout { display: flex; flex-direction: column; gap: 12px; }
+.orig-stage { position: relative; min-height: 320px; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.orig-controls { border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.orig-controls input[type="number"], .orig-controls input[type="range"] { width: 100%; }
+.orig-controls input[type="number"] { background: #07070b; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px; color: white; font-weight: 700; }
+.orig-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-on, .chip-off { border-radius: 999px; padding: 8px 12px; font-weight: 700; text-transform: capitalize; }
+.chip-on { background: linear-gradient(180deg, #8b5cf6, #6d28d9); color: white; }
+.chip-off { background: #1a1a28; color: #cbd5e1; }
+.play-btn, .cash-btn { width: 100%; padding: 14px; border-radius: 16px; font-weight: 800; }
+.orig-result { margin-top: 12px; padding: 10px 16px; border-radius: 999px; font-weight: 800; }
+.orig-result.win { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+.orig-result.lose { background: rgba(244, 114, 182, 0.16); color: #f9a8d4; }
+.orig-lead, .orig-next { color: #cbd5e1; margin-bottom: 12px; }
+.orig-mult { font-size: 42px; font-weight: 800; color: #f0abfc; }
+.plinko-canvas { width: min(100%, 420px); height: auto; }
+.lumen-track { display: flex; gap: 6px; width: 100%; overflow-x: auto; padding: 28px 4px 48px; }
+.lumen-lane { min-width: 42px; height: 72px; border-radius: 14px; background: #161622; border: 1px solid rgba(167,139,250,0.25); display: flex; align-items: end; justify-content: center; color: #94a3b8; font-size: 12px; }
+.lumen-lane.crossed { background: linear-gradient(180deg, #312e81, #1e1b4b); color: #e9d5ff; }
+.lumen-lane.next { outline: 2px solid #38bdf8; }
+.lumen-fox { position: absolute; bottom: 78px; width: 54px; height: 54px; transition: left 0.25s ease; }
+.box-row, .coin-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.relic-box, .rune-coin { width: 72px; height: 88px; border-radius: 18px; border: 1px solid rgba(240,171,252,0.35); background: linear-gradient(180deg, #2a2150, #12121c); color: white; font-size: 28px; font-weight: 800; }
+.relic-box.open { animation: pop-in 0.28s ease; }
+.relic-box.prize { background: linear-gradient(180deg, #38bdf8, #6d28d9); }
+.rune-coin { width: 64px; height: 64px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
+.rune-coin.shown { animation: pop-in 0.25s ease; }
+.rune-coin.violet { background: linear-gradient(180deg, #c4b5fd, #6d28d9); }
+.coin-pays { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; color: #cbd5e1; font-size: 12px; }
+@media (min-width: 900px) {
+  .orig-layout { flex-direction: row; align-items: stretch; }
+  .orig-stage { flex: 1; }
+  .orig-controls { width: 280px; }
+}

@@ -23,6 +23,46 @@ import {
 } from 'lucide-react';
 
 export const GAME_INFO = {
+  plinko: {
+    name: 'Plinko',
+    icon: Gem,
+    description: 'Drop a rune ball through selectable rows of pegs. The server chooses every bounce, then the ball lands in a multiplier slot.',
+    houseEdge: '3%',
+    maxMultiplier: 'Depends on rows and risk',
+    rules: ['Choose 8 to 16 rows', 'Choose low, medium, or high risk', 'The ball path is decided on the server', 'The landing slot sets the payout'],
+    history: 'An ARCANE original built around a peg board and a server-chosen path.',
+    strategy: 'High risk pays more at the edges and less in the center.',
+  },
+  lumen: {
+    name: 'Lumen Run',
+    icon: Rocket,
+    description: 'A neon fox crosses cyber lanes. Each safe step raises the multiplier. Cash out before a lane catches the fox.',
+    houseEdge: '3%',
+    maxMultiplier: 'Rises with every safe lane',
+    rules: ['Pick a difficulty', 'Each cross is settled on the server', 'Cash out after at least one safe lane', 'A failed lane loses the bet'],
+    history: 'An ARCANE original. The fox, lanes, and name are original to this demo.',
+    strategy: 'Harder lanes pay more per step and fail more often.',
+  },
+  boxes: {
+    name: 'Arcane Boxes',
+    icon: LayoutGrid,
+    description: 'Pick one of three to five boxes. One box holds the prize.',
+    houseEdge: '3%',
+    maxMultiplier: '4.85x with five boxes',
+    rules: ['Choose how many boxes', 'Pick one box', 'The prize box is chosen on the server', 'Only the prize box pays'],
+    history: 'An ARCANE instant game.',
+    strategy: 'More boxes pay more and hit less often.',
+  },
+  coins: {
+    name: 'Rune Coins',
+    icon: Coins,
+    description: 'Reveal five rune coins. The number of violet marks sets the payout.',
+    houseEdge: '3%',
+    maxMultiplier: 'See the paytable',
+    rules: ['Place a bet', 'Five coins are revealed', 'Violet marks are counted', 'The paytable sets the multiplier'],
+    history: 'An ARCANE instant game.',
+    strategy: 'Most rounds land near the middle of the paytable.',
+  },
   dice: {
     name: 'Dice',
     icon: Dices,

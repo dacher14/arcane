@@ -13,6 +13,10 @@ import DailyBonusModal from "./components/DailyBonusModal";
 import Dashboard from "./components/Dashboard";
 import GameInfoModal from "./components/GameInfoModal";
 import WinEffects from "./components/WinEffects";
+import BoxesGame from "./games/BoxesGame";
+import CoinsGame from "./games/CoinsGame";
+import LumenGame from "./games/LumenGame";
+import PlinkoGame from "./games/PlinkoGame";
 import BaccaratGame from "./games/BaccaratGame";
 import BlackjackGame from "./games/BlackjackGame";
 import CoinFlipGame from "./games/CoinFlipGame";
@@ -34,6 +38,10 @@ import WarGame from "./games/WarGame";
 
 const GAMES = [
   { id: "dashboard", name: "Dashboard", icon: Home, component: Dashboard, color: "#38bdf8" },
+  { id: "plinko", name: "Plinko", icon: Gem, component: PlinkoGame, color: "#f0abfc" },
+  { id: "lumen", name: "Lumen Run", icon: Rocket, component: LumenGame, color: "#38bdf8" },
+  { id: "boxes", name: "Arcane Boxes", icon: LayoutGrid, component: BoxesGame, color: "#a78bfa" },
+  { id: "coins", name: "Rune Coins", icon: Coins, component: CoinsGame, color: "#c4b5fd" },
   { id: "dice", name: "Dice", icon: Dices, component: DiceGame, color: "#a78bfa" },
   { id: "mines", name: "Mines", icon: Bomb, component: MinesGame, color: "#38bdf8" },
   { id: "crash", name: "Crash", icon: Rocket, component: CrashGame, color: "#c4b5fd" },

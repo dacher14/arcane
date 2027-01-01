@@ -3,6 +3,15 @@ import { sql, withTransaction, type Queryable } from "../db";
 import { ApiError } from "../http";
 import { randomUnit } from "../rng";
 import { creditPayout, debitBet, withIdempotency } from "../wallet";
+import {
+  boxesMultiplier,
+  coinTable,
+  LUMEN_LEVELS,
+  lumenMultiplier,
+  plinkoTable,
+  type LumenLevel,
+  type PlinkoRisk,
+} from "./originals";
 
 const MAX_BET = 100_000;
 const SUITS = ["♠", "♥", "♦", "♣"];
@@ -746,6 +755,21 @@ export async function casinoState(userId: string, game: string) {
       return publicCrash(settled, balance, now);
     }
     if (!round) return { status: "idle", balance };
+    if (game === "lumen") {
+      const details = round.details as { difficulty: LumenLevel; steps: number; lanes: number };
+      const survive = LUMEN_LEVELS[details.difficulty].survive;
+      return {
+        status: round.status,
+        balance,
+        roundId: round.id,
+        bet: Number(round.bet),
+        difficulty: details.difficulty,
+        steps: details.steps,
+        lanes: details.lanes,
+        multiplier: lumenMultiplier(details.steps, survive),
+        nextMultiplier: lumenMultiplier(details.steps + 1, survive),
+      };
+    }
     return { status: round.status, balance, roundId: round.id, bet: Number(round.bet) };
   });
 }
@@ -758,7 +782,7 @@ export async function casinoPlay(userId: string, body: Record<string, unknown>) 
     : crypto.randomUUID();
   const params = (body.params && typeof body.params === "object" ? body.params : {}) as Record<string, unknown>;
 
-  const instantGames = new Set(["dice", "limbo", "coinflip", "keno", "slots", "sicbo", "baccarat", "dragontiger", "scratchcards"]);
+  const instantGames = new Set(["dice", "limbo", "coinflip", "keno", "slots", "sicbo", "baccarat", "dragontiger", "scratchcards", "plinko", "boxes", "coins"]);
   if (action === "play" && instantGames.has(game)) {
     if (game === "scratchcards") {
       const cardType = String(params.cardType ?? "classic");
@@ -779,6 +803,9 @@ export async function casinoPlay(userId: string, body: Record<string, unknown>) 
       sicbo: () => sicboResult(bet, params),
       baccarat: () => baccaratResult(bet, params),
       dragontiger: () => dragonTigerResult(bet, params),
+      plinko: () => plinkoResult(bet, params),
+      boxes: () => boxesResult(bet, params),
+      coins: () => coinsResult(bet, params),
     };
     const build = builders[game];
     if (!build) throw new ApiError(400, "That game needs a round action.");
@@ -1200,8 +1227,125 @@ export async function casinoPlay(userId: string, body: Record<string, unknown>) 
       return { status: "playing", balance: await balanceOf(tx, userId), board: details.board, ai };
     }
 
+    if (game === "lumen" && action === "start") {
+      const bet = intBet(body.bet);
+      const difficulty = typeof params.difficulty === "string" && params.difficulty in LUMEN_LEVELS
+        ? params.difficulty as LumenLevel
+        : "medium";
+      if (await activeRound(tx, userId, "lumen")) throw new ApiError(409, "A Lumen Run is already open.");
+      const spec = LUMEN_LEVELS[difficulty];
+      const roundId = crypto.randomUUID();
+      await debitBet(tx, userId, bet, "lumen", roundId, key);
+      await insertRound(tx, roundId, userId, "lumen", bet, "active", 0, 1, {
+        difficulty,
+        steps: 0,
+        lanes: spec.lanes,
+      });
+      return {
+        status: "active",
+        balance: await balanceOf(tx, userId),
+        difficulty,
+        steps: 0,
+        lanes: spec.lanes,
+        multiplier: 1,
+        nextMultiplier: lumenMultiplier(1, spec.survive),
+        bet,
+      };
+    }
+    if (game === "lumen" && (action === "step" || action === "cashout")) {
+      const round = await activeRound(tx, userId, "lumen");
+      if (!round) throw new ApiError(409, "No Lumen Run is open.");
+      const details = round.details as { difficulty: LumenLevel; steps: number; lanes: number };
+      const spec = LUMEN_LEVELS[details.difficulty];
+      if (action === "step") {
+        const survived = randomUnit() < spec.survive;
+        if (!survived) {
+          const lost = { ...round, status: "lost", payout: 0, multiplier: 0, details: { ...details, hit: details.steps } };
+          await saveRound(tx, lost);
+          return {
+            status: "lost",
+            balance: await balanceOf(tx, userId),
+            steps: details.steps,
+            lanes: details.lanes,
+            payout: 0,
+            multiplier: 0,
+            bet: Number(round.bet),
+          };
+        }
+        details.steps += 1;
+        const mult = lumenMultiplier(details.steps, spec.survive);
+        if (details.steps >= details.lanes) {
+          const payout = payoutOf(Number(round.bet), mult);
+          const balance = await creditPayout(tx, userId, payout, "lumen", round.id);
+          await saveRound(tx, { ...round, status: "won", payout, multiplier: mult, details });
+          return { status: "won", balance, steps: details.steps, lanes: details.lanes, payout, multiplier: mult, bet: Number(round.bet) };
+        }
+        await saveRound(tx, { ...round, details, multiplier: mult });
+        return {
+          status: "active",
+          balance: await balanceOf(tx, userId),
+          steps: details.steps,
+          lanes: details.lanes,
+          multiplier: mult,
+          nextMultiplier: lumenMultiplier(details.steps + 1, spec.survive),
+          bet: Number(round.bet),
+        };
+      }
+      if (details.steps < 1) throw new ApiError(400, "Cross a lane before cashing out.");
+      const mult = lumenMultiplier(details.steps, spec.survive);
+      const payout = payoutOf(Number(round.bet), mult);
+      const balance = await creditPayout(tx, userId, payout, "lumen", round.id);
+      await saveRound(tx, { ...round, status: "cashed_out", payout, multiplier: mult, details });
+      return { status: "cashed_out", balance, steps: details.steps, lanes: details.lanes, payout, multiplier: mult, bet: Number(round.bet) };
+    }
+
     throw new ApiError(400, "Unknown casino action.");
   });
+}
+
+function plinkoResult(bet: number, params: Record<string, unknown>) {
+  const rows = Number(params.rows ?? 12);
+  if (!Number.isInteger(rows) || rows < 8 || rows > 16) throw new ApiError(400, "Plinko rows must be from 8 to 16.");
+  const risk = params.risk === "low" || params.risk === "high" || params.risk === "medium" ? params.risk as PlinkoRisk : "medium";
+  const path: number[] = [];
+  let slot = 0;
+  for (let i = 0; i < rows; i += 1) {
+    const bit = randomInt(0, 2);
+    path.push(bit);
+    slot += bit;
+  }
+  const table = plinkoTable(rows, risk);
+  const multiplier = table[slot];
+  return {
+    payout: payoutOf(bet, multiplier),
+    multiplier,
+    details: { rows, risk, path, slot, table, won: multiplier >= 1 },
+  };
+}
+
+function boxesResult(bet: number, params: Record<string, unknown>) {
+  const count = [3, 4, 5].includes(Number(params.count)) ? Number(params.count) : 3;
+  const pick = Number(params.pick);
+  if (!Number.isInteger(pick) || pick < 0 || pick >= count) throw new ApiError(400, "Pick a box.");
+  const prize = randomInt(0, count);
+  const won = pick === prize;
+  const multiplier = won ? boxesMultiplier(count) : 0;
+  return {
+    payout: won ? payoutOf(bet, multiplier) : 0,
+    multiplier,
+    details: { count, pick, prize, won },
+  };
+}
+
+function coinsResult(bet: number, _params: Record<string, unknown>) {
+  const faces = Array.from({ length: 5 }, () => randomInt(0, 2));
+  const violet = faces.reduce((sum, face) => sum + face, 0);
+  const multiplier = coinTable()[violet];
+  return {
+    payout: payoutOf(bet, multiplier),
+    multiplier,
+    details: { faces, violet, won: multiplier > 0 },
+  };
 }
 
 export async function casinoHistory(userId: string) {

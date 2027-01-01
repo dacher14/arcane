@@ -23,7 +23,7 @@ Game outcomes settle on the ARCANE server. Crash, Mines, and Dice are server-aut
 
 ## Games
 
-Dice, Mines, Crash, Scratch Cards, Limbo, Coin Flip, Tower, Keno, Blackjack, Slots, War, HiLo, Baccarat, Dragon Tiger, Video Poker, Tic Tac Toe, Sicbo, and 3 Card Poker.
+Dice, Mines, Crash, Scratch Cards, Limbo, Coin Flip, Tower, Keno, Blackjack, Slots, War, HiLo, Baccarat, Dragon Tiger, Video Poker, Tic Tac Toe, Sicbo, and 3 Card Poker. Originals: Plinko, Lumen Run, Arcane Boxes, and Rune Coins.
 
 New accounts and guest sessions start with 10,000 DEMO CREDITS.
 

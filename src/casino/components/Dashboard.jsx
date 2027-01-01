@@ -43,6 +43,10 @@ const Icons = {
 };
 
 const GAMES_INFO = [
+  { id: 'plinko', name: 'Plinko', description: 'Drop a rune ball through the pegs', edge: '3%', icon: 'plinko', group: 'originals' },
+  { id: 'lumen', name: 'Lumen Run', description: 'Guide the neon fox across the lanes', edge: '3%', icon: 'lumen', group: 'originals' },
+  { id: 'boxes', name: 'Arcane Boxes', description: 'Pick one box and reveal the prize', edge: '3%', icon: 'boxes', group: 'originals' },
+  { id: 'coins', name: 'Rune Coins', description: 'Reveal five coins and count the marks', edge: '3%', icon: 'coins', group: 'originals' },
   { id: 'blackjack', name: 'Blackjack', description: 'Beat the dealer by getting closer to 21', edge: '0.5%', icon: 'blackjack' },
   { id: 'dice', name: 'Dice', description: 'Roll over or under your target', edge: '2%', icon: 'dice' },
   { id: 'slots', name: 'Slots', description: 'Spin reels for matching symbols', edge: '3-5%', icon: 'slots' },
@@ -170,9 +174,27 @@ export default function Dashboard({ onSelectGame }) {
 
       {/* Games Grid */}
       <div className="animate-fade-in">
-        <h2 className="text-2xl font-bold text-white mb-4 animate-slide-in-left">Choose a Game</h2>
+        <h2 className="text-2xl font-bold text-white mb-4 animate-slide-in-left">Instant / Originals</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
+          {GAMES_INFO.filter((game) => game.group === 'originals').map((game, index) => (
+            <button
+              key={game.id}
+              onClick={() => onSelectGame && onSelectGame(game.id)}
+              className="lobby-tile stagger-item animate-scale-in"
+              style={{ animationDelay: `${index * 30}ms` }}
+            >
+              <img className="thumb" src={`/art/lobby/${game.id}.jpg`} alt="" />
+              <div className="meta">
+                <strong>{game.name}</strong>
+                <span>{game.description}</span>
+                <div className="edge">House edge {game.edge}</div>
+              </div>
+            </button>
+          ))}
+        </div>
+        <h2 className="text-2xl font-bold text-white mb-4">Casino</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-          {GAMES_INFO.map((game, index) => (
+          {GAMES_INFO.filter((game) => game.group !== 'originals').map((game, index) => (
             <button
               key={game.id}
               onClick={() => onSelectGame && onSelectGame(game.id)}

@@ -482,6 +482,22 @@ const NiceWinOverlay = ({ profit, onComplete }) => {
   );
 };
 
+const SmallWinOverlay = ({ profit, onComplete }) => {
+  useEffect(() => {
+    const timer = setTimeout(() => onComplete?.(), 900);
+    return () => clearTimeout(timer);
+  }, [onComplete]);
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center pointer-events-none">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full bg-fuchsia-500/20 blur-2xl" />
+      <div className="relative px-5 py-3 rounded-full bg-black/50 border border-violet-300/40 text-violet-100 font-black">
+        +{Math.round(profit)} CR
+      </div>
+    </div>
+  );
+};
+
 export default function WinEffects({ win, onComplete, enabled = true }) {
   if (!win || !enabled) return null;
 
@@ -502,7 +518,5 @@ export default function WinEffects({ win, onComplete, enabled = true }) {
     return <NiceWinOverlay profit={profit} onComplete={onComplete} />;
   }
 
-  // Small wins - no effect
-  if (onComplete) setTimeout(onComplete, 0);
-  return null;
+  return <SmallWinOverlay profit={profit} onComplete={onComplete} />;
 }

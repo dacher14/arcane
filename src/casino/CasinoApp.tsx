@@ -5,6 +5,7 @@ import {
   Hash, Home, Info, LayoutGrid, LogOut, Menu, Plus, RectangleVertical, Rocket, Settings, Spade,
   Target, Trophy, Volume2, VolumeX, X, Gift,
 } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useCasino } from "./context/CasinoContext";
 import audio from "./utils/audioEngine";
@@ -12,6 +13,7 @@ import AchievementsModal from "./components/AchievementsModal";
 import DailyBonusModal from "./components/DailyBonusModal";
 import Dashboard from "./components/Dashboard";
 import GameInfoModal from "./components/GameInfoModal";
+import BalanceCount from "./components/BalanceCount";
 import WinEffects from "./components/WinEffects";
 import BoxesGame from "./games/BoxesGame";
 import CoinsGame from "./games/CoinsGame";
@@ -156,7 +158,7 @@ export default function CasinoApp() {
             <div className="flex items-center gap-2 flex-wrap justify-end">
               <div className="wallet-pill">
                 <img src="/art/chips/chipBlueWhite.png" alt="" />
-                <strong className="text-white">{Math.floor(state.balance).toLocaleString("en-US")}</strong>
+                <strong className="text-white"><BalanceCount value={Math.floor(state.balance)} /></strong>
                 <span className="text-sky-300 text-xs">CR</span>
               </div>
               {state.balance <= 10 && (state.freeCreditsUsed || 0) < 3 && (
@@ -197,7 +199,17 @@ export default function CasinoApp() {
           Educational simulation, virtual credits only. No deposits, withdrawals, or cash value.
         </div>
         <div className={`flex-1 p-4 lg:p-6 ${activeGame === "dashboard" ? "overflow-auto" : "overflow-auto"}`}>
-          <ActiveGameComponent onSelectGame={handleGameChange} />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeGame}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18 }}
+            >
+              <ActiveGameComponent onSelectGame={handleGameChange} />
+            </motion.div>
+          </AnimatePresence>
         </div>
         <footer className="px-4 py-4 text-center text-xs text-gray-500">
           ARCANE is a university demonstration. Game designs from Offline Casino by Piotrunius (MIT). Card, chip, and dice art by Kenney (CC0).

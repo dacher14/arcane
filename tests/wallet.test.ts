@@ -19,6 +19,7 @@ describe("wallet and idempotency", () => {
     await sql("delete from idempotency_records");
     await sql("delete from wallet_transactions");
     await sql("delete from game_rounds");
+    await sql("delete from casino_claims");
     await sql("delete from sessions");
     await sql("delete from users");
   });

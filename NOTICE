@@ -1,13 +1,16 @@
 ARCANE
 Copyright (c) 2027 ARCANE university demonstration
 
-This product includes adapted game-table layouts from:
+This product is a rebranded port of:
 
 Offline Casino
 https://github.com/Piotrunius/Offline-Casino
 Copyright (c) 2025-2026 Piotrunius
 Licensed under the MIT License. See licenses/Offline-Casino-MIT.txt.
 
-The adapted screens are Crash, Mines, and Dice. Client-side outcome generation,
-local wallet storage, and admin cheat controls from Offline Casino are not used.
-ARCANE settles those games on the server.
+The port includes Offline Casino game designs, layouts, lobby structure, and flows
+for Dice, Mines, Crash, Scratch Cards, Limbo, Coin Flip, Tower, Keno, Blackjack,
+Slots, War, HiLo, Baccarat, Dragon Tiger, Video Poker, Tic Tac Toe, Sicbo, and
+3 Card Poker. Client-side wallet storage, cheat/admin money tools, and the
+feedback webhook from Offline Casino are not used. ARCANE settles game outcomes
+and DEMO CREDIT balances on the server.

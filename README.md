@@ -2,17 +2,17 @@
 
 University demonstration of a casino-style gaming platform. **Educational simulation, virtual credits only.** There are no deposits, withdrawals, payments, or exchanges of DEMO CREDITS for money.
 
-The previous hand-built version is preserved as the `v1-original` tag and branch.
+This version is Offline Casino rebranded as ARCANE: the same 18 games, lobby, layouts, and flows, with ARCANE name, palette, typography, and English UI.
+
+The previous hand-built version is preserved as the `v1-original` tag and branch. The earlier three-game hybrid is preserved as the `v2-hybrid` tag and branch.
 
 ## What this version is
 
-ARCANE keeps its own server: registration, guest sessions, hashed passwords, httpOnly cookies, DEMO CREDIT wallet, idempotent bets, Postgres persistence, and server-side Crash, Mines, and Dice.
+The playable app is a port of [Offline Casino](https://github.com/Piotrunius/Offline-Casino) by Piotrunius (MIT). ARCANE keeps only what that base lacks and the brief needs: registration, login, guest sessions, a shared 10,000 DEMO CREDIT wallet in Postgres, history, and a protected admin desk.
 
-The Crash, Mines, and Dice table layouts are adapted from [Offline Casino](https://github.com/Piotrunius/Offline-Casino) by Piotrunius (MIT). That project is a client-side simulation: it stores balance in the browser and decides outcomes with `Math.random`. Those parts were not kept. Outcomes and balances are settled by the ARCANE server.
+Offline Casino cheat tools, local balance import/export, and the feedback webhook are not included.
 
-[vFair Games](https://github.com/vfairgames/vfair-games) was inspected and not used as the running base. It is Apache-2.0 and has server-side Dice and Mines, but it is a multi-service operator platform (NestJS, Redis, RabbitMQ, separate game apps), it has no Crash mode and no player registration, and it is not a fit for this published demo host.
-
-Marlo's Casino is GPL-3.0 and was not copied. Repositories with no license or an unclear license were not copied.
+Game outcomes settle on the ARCANE server. Crash, Mines, and Dice are server-authoritative. The other 15 games also settle through `POST /api/casino`. Cosmetic animation can still use local randomness; the paid result comes from the server.
 
 ## Stack
 
@@ -23,9 +23,7 @@ Marlo's Casino is GPL-3.0 and was not copied. Repositories with no license or an
 
 ## Games
 
-- **Crash** — multiplier grows over time; cash out before the server crash point
-- **Mines** — 5×5 board, configurable mines, reveal / cash out
-- **Dice** — target, Above/Below, win chance, house-edge multiplier
+Dice, Mines, Crash, Scratch Cards, Limbo, Coin Flip, Tower, Keno, Blackjack, Slots, War, HiLo, Baccarat, Dragon Tiger, Video Poker, Tic Tac Toe, Sicbo, and 3 Card Poker.
 
 New accounts and guest sessions start with 10,000 DEMO CREDITS.
 

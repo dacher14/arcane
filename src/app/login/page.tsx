@@ -21,7 +21,7 @@ export default function LoginPage() {
         method: "POST",
         body: JSON.stringify({ email, password }),
       });
-      router.push("/lobby");
+      router.push("/play");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not sign in.");
     } finally {
@@ -34,7 +34,7 @@ export default function LoginPage() {
     setError("");
     try {
       await api("/api/auth/guest", { method: "POST", body: "{}" });
-      router.push("/lobby");
+      router.push("/play");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not start a guest session.");
     } finally {

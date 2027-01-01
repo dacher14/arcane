@@ -22,7 +22,7 @@ export default function RegisterPage() {
         method: "POST",
         body: JSON.stringify({ displayName, email, password }),
       });
-      router.push("/lobby");
+      router.push("/play");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create the account.");
     } finally {

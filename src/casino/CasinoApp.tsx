@@ -1,0 +1,233 @@
+"use client";
+
+import {
+  ArrowUpDown, Bomb, Building2, Cherry, Coins, Dice5, Dices, Eraser, Files, Flame, Gamepad2, Gem,
+  Hash, Home, Info, LayoutGrid, LogOut, Menu, Plus, RectangleVertical, Rocket, Settings, Spade,
+  Target, Trophy, Volume2, VolumeX, X, Gift,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import { useCasino } from "./context/CasinoContext";
+import audio from "./utils/audioEngine";
+import AchievementsModal from "./components/AchievementsModal";
+import DailyBonusModal from "./components/DailyBonusModal";
+import Dashboard from "./components/Dashboard";
+import GameInfoModal from "./components/GameInfoModal";
+import WinEffects from "./components/WinEffects";
+import BaccaratGame from "./games/BaccaratGame";
+import BlackjackGame from "./games/BlackjackGame";
+import CoinFlipGame from "./games/CoinFlipGame";
+import CrashGame from "./games/CrashGame";
+import DiceGame from "./games/DiceGame";
+import DragonTigerGame from "./games/DragonTigerGame";
+import HiLoGame from "./games/HiLoGame";
+import KenoGame from "./games/KenoGame";
+import LimboGame from "./games/LimboGame";
+import MinesGame from "./games/MinesGame";
+import ScratchCardsGame from "./games/ScratchCardsGame";
+import SicboGame from "./games/SicboGame";
+import SlotsGame from "./games/SlotsGame";
+import ThreeCardPokerGame from "./games/ThreeCardPokerGame";
+import TicTacToeGame from "./games/TicTacToeGame";
+import TowerGame from "./games/TowerGame";
+import VideoPokerGame from "./games/VideoPokerGame";
+import WarGame from "./games/WarGame";
+
+const GAMES = [
+  { id: "dashboard", name: "Dashboard", icon: Home, component: Dashboard, color: "#38bdf8" },
+  { id: "dice", name: "Dice", icon: Dices, component: DiceGame, color: "#a78bfa" },
+  { id: "mines", name: "Mines", icon: Bomb, component: MinesGame, color: "#38bdf8" },
+  { id: "crash", name: "Crash", icon: Rocket, component: CrashGame, color: "#c4b5fd" },
+  { id: "scratchcards", name: "Scratch Cards", icon: Eraser, component: ScratchCardsGame, color: "#38bdf8" },
+  { id: "limbo", name: "Limbo", icon: Target, component: LimboGame, color: "#a78bfa" },
+  { id: "coinflip", name: "Coin Flip", icon: Coins, component: CoinFlipGame, color: "#38bdf8" },
+  { id: "tower", name: "Tower", icon: Building2, component: TowerGame, color: "#a78bfa" },
+  { id: "keno", name: "Keno", icon: LayoutGrid, component: KenoGame, color: "#38bdf8" },
+  { id: "blackjack", name: "Blackjack", icon: Spade, component: BlackjackGame, color: "#c4b5fd" },
+  { id: "slots", name: "Slots", icon: Cherry, component: SlotsGame, color: "#38bdf8" },
+  { id: "war", name: "War", icon: RectangleVertical, component: WarGame, color: "#a78bfa" },
+  { id: "hilo", name: "HiLo", icon: ArrowUpDown, component: HiLoGame, color: "#38bdf8" },
+  { id: "baccarat", name: "Baccarat", icon: Gem, component: BaccaratGame, color: "#a78bfa" },
+  { id: "dragontiger", name: "Dragon Tiger", icon: Flame, component: DragonTigerGame, color: "#38bdf8" },
+  { id: "videopoker", name: "Video Poker", icon: Gamepad2, component: VideoPokerGame, color: "#c4b5fd" },
+  { id: "tictactoe", name: "Tic Tac Toe", icon: Hash, component: TicTacToeGame, color: "#38bdf8" },
+  { id: "sicbo", name: "Sicbo", icon: Dice5, component: SicboGame, color: "#a78bfa" },
+  { id: "threecardpoker", name: "3 Card Poker", icon: Files, component: ThreeCardPokerGame, color: "#38bdf8" },
+];
+
+export default function CasinoApp() {
+  const casino = useCasino() as any;
+  const { state, addFreeCredits, updateSettings, winEffect, clearWinEffect, showLargeBetConfirm, confirmLargeBet, cancelLargeBet } = casino;
+  const [activeGame, setActiveGame] = useState("dashboard");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [showGameInfo, setShowGameInfo] = useState<string | null>(null);
+  const [showAchievements, setShowAchievements] = useState(false);
+  const [showDailyBonus, setShowDailyBonus] = useState(false);
+
+  const ActiveGameComponent = GAMES.find((game) => game.id === activeGame)?.component || Dashboard;
+  const activeGameData = GAMES.find((game) => game.id === activeGame);
+
+  useEffect(() => {
+    audio.setEnabled(state.settings.soundEnabled);
+    audio.setVolume(state.settings.soundVolume);
+  }, [state.settings.soundEnabled, state.settings.soundVolume]);
+
+  useEffect(() => {
+    setSidebarOpen(window.innerWidth >= 1024);
+  }, []);
+
+  const handleGameChange = (gameId: string) => {
+    audio.playClick();
+    setActiveGame(gameId);
+    if (window.innerWidth < 1024) setSidebarOpen(false);
+  };
+
+  async function logout() {
+    await fetch("/api/auth/logout", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+    window.location.href = "/";
+  }
+
+  if (!state.ready) {
+    return <div className="min-h-screen bg-black text-white flex items-center justify-center">Loading ARCANE…</div>;
+  }
+
+  return (
+    <div className="min-h-screen bg-black flex">
+      <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-[#07070b] border-r border-violet-500/10 transform transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0 lg:w-20"}`}>
+        <div className="h-full flex flex-col">
+          <div className="p-4 border-b border-white/5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-sky-500 flex items-center justify-center">
+                <span className="text-white font-black text-lg">A</span>
+              </div>
+              {sidebarOpen && (
+                <div>
+                  <h1 className="font-bold text-white tracking-[0.2em]">ARCANE</h1>
+                  <p className="text-xs text-gray-500">Virtual credits only</p>
+                </div>
+              )}
+            </div>
+          </div>
+          <nav className="flex-1 overflow-y-auto py-4 px-2">
+            <div className="space-y-1">
+              {GAMES.map((game) => (
+                <button
+                  key={game.id}
+                  onClick={() => handleGameChange(game.id)}
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 ${activeGame === game.id ? "bg-gradient-to-r from-violet-500/20 to-transparent border-l-2" : "hover:bg-white/5"}`}
+                  style={{ borderColor: activeGame === game.id ? game.color : "transparent", color: activeGame === game.id ? game.color : "#888" }}
+                >
+                  <game.icon size={20} />
+                  {sidebarOpen && <span className={`font-medium text-sm ${activeGame === game.id ? "text-white" : ""}`}>{game.name}</span>}
+                </button>
+              ))}
+            </div>
+          </nav>
+        </div>
+      </aside>
+
+      <main className="flex-1 flex flex-col min-h-screen min-w-0">
+        <header className="sticky top-0 z-40 bg-black/80 backdrop-blur-xl border-b border-white/5">
+          <div className="flex items-center justify-between px-4 py-3 gap-3 flex-wrap">
+            <div className="flex items-center gap-4">
+              <button onClick={() => setSidebarOpen(!sidebarOpen)} className="lg:hidden w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gray-400">
+                {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+              <h2 className="font-bold text-xl text-white">{activeGameData?.name}</h2>
+            </div>
+            <div className="flex items-center gap-2 flex-wrap justify-end">
+              <div className="bg-[#101018] border border-violet-400/20 rounded-xl px-4 py-2">
+                <span className="font-bold text-white">{Math.floor(state.balance).toLocaleString("en-US")}</span>
+                <span className="text-sky-300 text-xs ml-2">CR</span>
+              </div>
+              {state.balance <= 10 && (state.freeCreditsUsed || 0) < 3 && (
+                <button onClick={() => addFreeCredits()} className="bg-violet-600 text-white px-3 py-2 rounded-xl font-semibold">
+                  <Plus size={16} />
+                </button>
+              )}
+              {activeGame !== "dashboard" && (
+                <button onClick={() => setShowGameInfo(activeGame)} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400" title="Game Info">
+                  <Info size={20} />
+                </button>
+              )}
+              <button onClick={() => setShowDailyBonus(true)} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400" title="Daily Bonus">
+                <Gift size={20} />
+              </button>
+              <button onClick={() => setShowAchievements(true)} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400" title="Achievements">
+                <Trophy size={20} />
+              </button>
+              <button onClick={() => setShowSettings(true)} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400" title="Settings">
+                <Settings size={20} />
+              </button>
+              {state.user?.role === "admin" && (
+                <a href="/admin" className="px-3 py-2 rounded-xl bg-white/5 text-sm text-violet-200">Admin</a>
+              )}
+              <button
+                onClick={() => updateSettings({ soundEnabled: !state.settings.soundEnabled })}
+                className={`w-10 h-10 rounded-xl flex items-center justify-center ${state.settings.soundEnabled ? "bg-violet-500/20 text-violet-300" : "bg-white/5 text-gray-500"}`}
+              >
+                {state.settings.soundEnabled ? <Volume2 size={20} /> : <VolumeX size={20} />}
+              </button>
+              <button onClick={logout} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-gray-400" title="Log out">
+                <LogOut size={18} />
+              </button>
+            </div>
+          </div>
+        </header>
+        <div className="px-4 py-2 text-center text-xs text-violet-100/80 bg-violet-950/40">
+          Educational simulation, virtual credits only. No deposits, withdrawals, or cash value.
+        </div>
+        <div className={`flex-1 p-4 lg:p-6 ${activeGame === "dashboard" ? "overflow-auto" : "overflow-auto"}`}>
+          <ActiveGameComponent onSelectGame={handleGameChange} />
+        </div>
+        <footer className="px-4 py-4 text-center text-xs text-gray-500">
+          ARCANE is a university demonstration. Game designs, layouts, and flows are ported from Offline Casino by Piotrunius, used under the MIT License.
+        </footer>
+      </main>
+
+      {sidebarOpen && <div className="lg:hidden fixed inset-0 bg-black/60 z-40" onClick={() => setSidebarOpen(false)} />}
+      <WinEffects win={winEffect} onComplete={clearWinEffect} enabled={state.settings.winEffectsEnabled} />
+      {showAchievements && <AchievementsModal onClose={() => setShowAchievements(false)} />}
+      {showDailyBonus && <DailyBonusModal onClose={() => setShowDailyBonus(false)} />}
+      {showGameInfo && <GameInfoModal gameId={showGameInfo} onClose={() => setShowGameInfo(null)} />}
+      {showLargeBetConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black/80" onClick={cancelLargeBet} />
+          <div className="relative bg-[#101018] border border-violet-400/40 rounded-2xl p-6 w-full max-w-sm">
+            <h3 className="text-xl font-bold text-white mb-2">Large Bet Warning</h3>
+            <p className="text-gray-400 mb-4">You are about to bet {showLargeBetConfirm.amount} DEMO CREDITS.</p>
+            <div className="flex gap-3">
+              <button onClick={cancelLargeBet} className="flex-1 py-3 rounded-xl bg-gray-700 text-white font-bold">Cancel</button>
+              <button onClick={confirmLargeBet} className="flex-1 py-3 rounded-xl bg-violet-500 text-white font-bold">Confirm Bet</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {showSettings && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black/80" onClick={() => setShowSettings(false)} />
+          <div className="relative bg-[#101018] border border-white/10 rounded-2xl p-6 w-full max-w-md">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-xl font-bold text-white">Settings</h3>
+              <button onClick={() => setShowSettings(false)} className="text-gray-400"><X size={20} /></button>
+            </div>
+            <label className="flex items-center justify-between text-gray-300 mb-4">
+              Sound effects
+              <input type="checkbox" checked={state.settings.soundEnabled} onChange={(e) => updateSettings({ soundEnabled: e.target.checked })} />
+            </label>
+            <label className="flex items-center justify-between text-gray-300 mb-4">
+              Fast mode
+              <input type="checkbox" checked={state.settings.fastMode} onChange={(e) => updateSettings({ fastMode: e.target.checked })} />
+            </label>
+            <label className="flex items-center justify-between text-gray-300 mb-4">
+              Win effects
+              <input type="checkbox" checked={state.settings.winEffectsEnabled} onChange={(e) => updateSettings({ winEffectsEnabled: e.target.checked })} />
+            </label>
+            <a href="/wallet" className="block text-sky-300 text-sm">Demo wallet</a>
+            <a href="/history" className="block text-sky-300 text-sm mt-2">Game history</a>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

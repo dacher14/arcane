@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "ARCANE — Educational gaming simulation",
   description:
-    "University demo platform with Crash, Mines, and Dice. Virtual DEMO CREDITS only. No real money.",
+    "University demo of the Offline Casino lobby and 18 games, rebranded as ARCANE. Virtual DEMO CREDITS only. No real money.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

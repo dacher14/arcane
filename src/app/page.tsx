@@ -7,19 +7,19 @@ import { api } from "@/lib/client";
 
 const modes = [
   {
-    href: "/crash",
-    title: "Crash",
-    copy: "Watch the multiplier climb and cash out before the server-side crash point.",
+    href: "/play",
+    title: "18-game lobby",
+    copy: "Dice, Mines, Crash, Scratch Cards, Limbo, Coin Flip, Tower, Keno, Blackjack, Slots, War, HiLo, Baccarat, Dragon Tiger, Video Poker, Tic Tac Toe, Sicbo, and 3 Card Poker.",
   },
   {
-    href: "/mines",
-    title: "Mines",
-    copy: "Open a 5×5 vault, set the mine count, and bank the rising DEMO CREDIT payout.",
+    href: "/play",
+    title: "Shared wallet",
+    copy: "Every table uses the same DEMO CREDIT balance. New accounts and guests start with 10,000.",
   },
   {
-    href: "/dice",
-    title: "Dice",
-    copy: "Pick a target, choose Above or Below, and see the roll settle on the server.",
+    href: "/play",
+    title: "Server settlement",
+    copy: "Bets debit the Postgres wallet and outcomes settle on the server. Nothing here has cash value.",
   },
 ];
 
@@ -33,7 +33,7 @@ export default function LandingPage() {
     setError("");
     try {
       await api("/api/auth/guest", { method: "POST", body: "{}" });
-      router.push("/lobby");
+      router.push("/play");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not start a guest session.");
     } finally {
@@ -65,8 +65,8 @@ export default function LandingPage() {
               <span className="glow-text">A private arcade for virtual credits.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-[var(--muted)]">
-              ARCANE is a finished classroom demo of three server-authoritative games. Every account starts with
-              10,000 DEMO CREDITS. Nothing here can be bought, sold, or withdrawn.
+              ARCANE is Offline Casino rebranded for a classroom demo: the same 18 games, lobby, and table flows,
+              with ARCANE accounts, a shared DEMO CREDIT wallet, and server settlement. Nothing here can be bought, sold, or withdrawn.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <button type="button" onClick={guest} disabled={busy} className="btn btn-primary">
@@ -83,8 +83,8 @@ export default function LandingPage() {
             <p className="mt-2 font-[family-name:var(--font-geist-mono)] text-4xl text-[var(--violet-2)]">10,000</p>
             <p className="text-sm tracking-[0.2em] text-[var(--blue)]">DEMO CREDITS</p>
             <ul className="mt-6 space-y-3 text-sm text-[var(--muted)]">
-              <li>Server decides every Crash, Mines, and Dice result.</li>
-              <li>Wallet updates are atomic and idempotent.</li>
+              <li>All 18 Offline Casino games are in the lobby and playable.</li>
+              <li>Wallet updates are atomic and settled on the server.</li>
               <li>History, profile, and a protected admin desk are included.</li>
             </ul>
           </div>
@@ -99,7 +99,7 @@ export default function LandingPage() {
         </section>
       </main>
       <footer className="shell py-8 text-center text-xs text-[var(--muted)]">
-        ARCANE is a university demonstration with virtual credits only. Crash, Mines, and Dice table layouts are adapted
+        ARCANE is a university demonstration with virtual credits only. Game designs, layouts, and flows are ported
         from Offline Casino by Piotrunius, used under the MIT License.
       </footer>
     </div>

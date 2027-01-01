@@ -6,10 +6,7 @@ import { useEffect, useState } from "react";
 import { api, formatCredits, type SessionUser } from "@/lib/client";
 
 const links = [
-  { href: "/lobby", label: "Lobby" },
-  { href: "/crash", label: "Crash" },
-  { href: "/mines", label: "Mines" },
-  { href: "/dice", label: "Dice" },
+  { href: "/play", label: "Lobby" },
   { href: "/wallet", label: "Wallet" },
   { href: "/history", label: "History" },
 ];
@@ -73,7 +70,7 @@ export function AppShell({
       </div>
       <header className="sticky top-0 z-20 border-b border-white/5 bg-[#07070b]/80 backdrop-blur-xl">
         <div className="shell flex items-center justify-between gap-3 py-3">
-          <Link href={user ? "/lobby" : "/"} className="shrink-0 font-[family-name:var(--font-cinzel)] text-lg tracking-[0.18em] sm:text-xl sm:tracking-[0.28em]">
+          <Link href={user ? "/play" : "/"} className="shrink-0 font-[family-name:var(--font-cinzel)] text-lg tracking-[0.18em] sm:text-xl sm:tracking-[0.28em]">
             ARCANE
           </Link>
           <nav className="nav-desktop items-center gap-1">

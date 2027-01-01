@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Ported Offline Casino client files keep the original React patterns.
+    "src/casino/**",
   ]),
 ]);
 

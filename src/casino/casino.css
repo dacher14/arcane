@@ -946,6 +946,10 @@ body {
 .bg-cyan-500\/20, .bg-cyan-600\/30, .bg-cyan-900\/50 { background-color: rgba(56, 189, 248, 0.18) !important; }
 
 /* Premium ARCANE skin */
+.menu-toggle { display: inline-flex; }
+@media (min-width: 1024px) {
+    .menu-toggle { display: none; }
+}
 .casino-shell {
     background:
         radial-gradient(1200px 600px at 10% -10%, rgba(124, 58, 237, 0.22), transparent 55%),
@@ -1113,3 +1117,6 @@ body {
     transition: left 0.05s linear, bottom 0.05s linear;
 }
 .crash-rocket.crashed { filter: grayscale(0.4) drop-shadow(0 0 12px rgba(239,68,68,0.7)); transform: translate(-50%, 40%) rotate(40deg); }
+@media (min-width: 1024px) {
+    .icon-btn.menu-toggle { display: none; }
+}

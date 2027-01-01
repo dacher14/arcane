@@ -141,24 +141,24 @@ export default function Dashboard({ onSelectGame }) {
         <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">Net Profit</div>
           <div className={`text-2xl font-bold ${stats.totalProfit >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-            ${stats.totalProfit.toFixed(2)}
+            {stats.totalProfit.toFixed(0)} CR
           </div>
         </div>
         <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">Biggest Win</div>
-          <div className="text-2xl font-bold text-yellow-400">${stats.biggestWin.toFixed(2)}</div>
+          <div className="text-2xl font-bold text-yellow-400">{stats.biggestWin.toFixed(0)} CR</div>
         </div>
         <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">Biggest Loss</div>
-          <div className="text-2xl font-bold text-red-400">${Math.abs(stats.biggestLoss).toFixed(2)}</div>
+          <div className="text-2xl font-bold text-red-400">{Math.abs(stats.biggestLoss).toFixed(0)} CR</div>
         </div>
         <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">Total Wagered</div>
-          <div className="text-2xl font-bold text-cyan-400">${stats.totalWagered.toFixed(2)}</div>
+          <div className="text-2xl font-bold text-cyan-400">{stats.totalWagered.toFixed(0)} CR</div>
         </div>
         <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">Average Bet</div>
-          <div className="text-2xl font-bold text-purple-400">${stats.avgBet.toFixed(2)}</div>
+          <div className="text-2xl font-bold text-purple-400">{stats.avgBet.toFixed(0)} CR</div>
         </div>
         <div className="stat-tile stagger-item animate-fade-in-up">
           <div className="text-gray-400 text-xs uppercase">ROI</div>
@@ -217,10 +217,10 @@ export default function Dashboard({ onSelectGame }) {
                 {recentGames.map((game, i) => (
                   <tr key={i} className="border-b border-gray-800 hover:bg-white/5 transition-smooth stagger-item animate-fade-in">
                     <td className="py-2 capitalize">{game.game}</td>
-                    <td className="py-2">${game.bet.toFixed(2)}</td>
+                    <td className="py-2">{game.bet.toFixed(0)} CR</td>
                     <td className="py-2">{game.multiplier.toFixed(2)}x</td>
                     <td className={`py-2 font-bold ${game.profit >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-                      {game.profit >= 0 ? '+' : ''}${game.profit.toFixed(2)}
+                      {game.profit >= 0 ? '+' : ''}{game.profit.toFixed(0)} CR
                     </td>
                     <td className="py-2 text-gray-500 text-sm">
                       {new Date(game.timestamp).toLocaleTimeString()}

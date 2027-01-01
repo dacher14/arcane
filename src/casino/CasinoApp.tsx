@@ -130,7 +130,7 @@ export default function CasinoApp() {
         <header className="sticky top-0 z-40 bg-[#08080f]/80 backdrop-blur-xl border-b border-violet-400/10">
           <div className="flex items-center justify-between px-4 py-3 gap-3 flex-wrap">
             <div className="flex items-center gap-4">
-              <button onClick={() => setSidebarOpen(!sidebarOpen)} className="lg:hidden icon-btn">
+              <button onClick={() => setSidebarOpen(!sidebarOpen)} className="menu-toggle icon-btn">
                 {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
               </button>
               <h2 className="font-bold text-xl text-white">{activeGameData?.name}</h2>

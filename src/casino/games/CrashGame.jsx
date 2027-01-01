@@ -19,9 +19,20 @@ export default function CrashGame() {
   const animRef = useRef(null);
   const crashPointRef = useRef(1);
   const canvasRef = useRef(null);
+  const rocketImgRef = useRef(null);
+  const [rocketReady, setRocketReady] = useState(false);
   const autoCashoutRef = useRef(autoCashout);
   const betRef = useRef(bet);
   const betPlacedRef = useRef(false);
+
+  useEffect(() => {
+    const img = new Image();
+    img.onload = () => {
+      rocketImgRef.current = img;
+      setRocketReady(true);
+    };
+    img.src = "/art/icons/rocket.svg";
+  }, []);
 
   // Keep refs in sync
   useEffect(() => { autoCashoutRef.current = autoCashout; }, [autoCashout]);
@@ -210,13 +221,24 @@ export default function CrashGame() {
     gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = gradient;
     ctx.fill();
-  }, [graphPoints, crashed, currentMult]);
 
-  const lastPoint = graphPoints[graphPoints.length - 1];
-  const maxMult = Math.max(5, currentMult * 1.2);
-  const maxTime = Math.max(10, lastPoint?.x || 10);
-  const rocketLeft = lastPoint ? (lastPoint.x / maxTime) * 100 : 8;
-  const rocketBottom = lastPoint ? ((lastPoint.y - 1) / (maxMult - 1)) * 100 : 8;
+    const rocket = rocketImgRef.current;
+    if (rocket && graphPoints.length > 0) {
+      const point = graphPoints[graphPoints.length - 1];
+      const prev = graphPoints[Math.max(0, graphPoints.length - 6)];
+      const x = (point.x / maxTime) * width;
+      const y = height - ((point.y - 1) / (maxMult - 1)) * height;
+      const px = (prev.x / maxTime) * width;
+      const py = height - ((prev.y - 1) / (maxMult - 1)) * height;
+      const angle = Math.atan2(y - py, x - px || 1);
+      ctx.save();
+      ctx.translate(Math.min(width - 18, Math.max(18, x)), Math.min(height - 22, Math.max(22, y)));
+      ctx.rotate(angle + Math.PI / 2);
+      if (crashed) ctx.globalAlpha = 0.85;
+      ctx.drawImage(rocket, -16, -28, 32, 44);
+      ctx.restore();
+    }
+  }, [graphPoints, crashed, currentMult, rocketReady]);
 
   return (
     <div className="h-full flex gap-4">
@@ -248,14 +270,6 @@ export default function CrashGame() {
             height={200}
             className="w-full h-full"
           />
-          {(playing || crashed || graphPoints.length > 1) && (
-            <img
-              src="/art/icons/rocket.svg"
-              alt=""
-              className={`crash-rocket ${crashed ? 'crashed' : ''}`}
-              style={{ left: `${rocketLeft}%`, bottom: `${Math.min(88, rocketBottom)}%` }}
-            />
-          )}
         </div>
 
 
